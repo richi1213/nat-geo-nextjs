@@ -34,7 +34,7 @@ export default function RootLayout({
         </header>
 
         <main className="flex min-h-screen flex-grow flex-col">
-          <div className="w-auto">{children}</div>;
+          <div className="w-auto">{children}</div>
         </main>
 
         <Footer />

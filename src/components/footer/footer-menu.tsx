@@ -1,3 +1,5 @@
+'use client'
+
 import { SocialMenuSection, FooterMenuSection } from '@/components/footer/menu'
 import {
   legalLinks,

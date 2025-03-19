@@ -1,3 +1,5 @@
+'use client'
+
 // import { useGetMe } from '@/hooks';
 import { ChevronsDown, Search } from 'lucide-react'
 import {
