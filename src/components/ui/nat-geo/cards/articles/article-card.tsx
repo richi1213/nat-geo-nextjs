@@ -1,3 +1,5 @@
+'use client'
+
 import { ScanText } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Card, CardContent, CardFooter } from '@/components/ui'

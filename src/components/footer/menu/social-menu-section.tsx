@@ -1,3 +1,5 @@
+'use client'
+
 import { socialLinks } from '@/components/footer/utils/links'
 import { Button } from '@/components/ui/button'
 import { useTranslation } from 'react-i18next'

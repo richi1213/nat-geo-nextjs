@@ -1,6 +1,6 @@
-import { ShowCardArticle } from '@/supabase';
+import { ShowCardArticle } from '@/supabase'
 
 export type ArticleCardProps = React.HTMLAttributes<HTMLDivElement> & {
-  variant?: 'hero' | 'standard';
-  article: ShowCardArticle;
-};
+  variant?: 'hero' | 'standard'
+  article: ShowCardArticle
+}

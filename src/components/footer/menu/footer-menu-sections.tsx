@@ -1,3 +1,5 @@
+'use client'
+
 import { FooterMenuSectionProps } from '@/components/footer/types'
 import { useTranslation } from 'react-i18next'
 
