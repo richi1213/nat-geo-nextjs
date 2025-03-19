@@ -1,14 +1,14 @@
-import { ButtonProps } from '@/components';
-import type { LinkButtonVariants } from './link-button';
-import type { UnderlinedButtonVariants } from './underlined-button';
+import { ButtonProps } from '@/components/ui/button'
+import type { LinkButtonVariants } from './link-button'
+import type { UnderlinedButtonVariants } from './underlined-button'
 
 type ButtonWithVariantProps<T> = Omit<ButtonProps, 'variant'> &
-  T & { to?: string };
+  T & { to?: string }
 
 export type MenuButtonProps = ButtonProps & {
-  to?: string;
-};
+  to?: string
+}
 
-export type LinkButtonProps = ButtonWithVariantProps<LinkButtonVariants>;
+export type LinkButtonProps = ButtonWithVariantProps<LinkButtonVariants>
 export type UnderlinedButtonProps =
-  ButtonWithVariantProps<UnderlinedButtonVariants>;
+  ButtonWithVariantProps<UnderlinedButtonVariants>

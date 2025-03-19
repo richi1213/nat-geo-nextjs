@@ -1,8 +1,8 @@
-import { cva, type VariantProps } from 'class-variance-authority';
-import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
-import { Link } from 'react-router';
-import type { UnderlinedButtonProps } from './types';
+import { cva, type VariantProps } from 'class-variance-authority'
+import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
+import type { UnderlinedButtonProps } from './types'
+import Link from 'next/link'
 
 const underlinedButtonVariants = cva(
   'rounded-none capitalize text-sm relative overflow-hidden bg-foreground shadow-none font-normal',
@@ -22,11 +22,11 @@ const underlinedButtonVariants = cva(
       variant: 'default',
     },
   },
-);
+)
 
 export type UnderlinedButtonVariants = VariantProps<
   typeof underlinedButtonVariants
->;
+>
 
 export const UnderlinedButton: React.FC<UnderlinedButtonProps> = ({
   className,
@@ -40,9 +40,9 @@ export const UnderlinedButton: React.FC<UnderlinedButtonProps> = ({
       className={cn(underlinedButtonVariants({ size, variant }), className)}
       {...props}
     />
-  );
+  )
 
-  if (to) return <Link to={to}>{buttonContent}</Link>;
+  if (to) return <Link href={to}>{buttonContent}</Link>
 
-  return buttonContent;
-};
+  return buttonContent
+}

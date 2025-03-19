@@ -11,7 +11,7 @@ import {
   AuthSheet,
   UserMenu,
   ThemeToggler,
-} from '@/components'
+} from '@/components/ui/nat-geo'
 import { useTranslation } from 'react-i18next'
 
 export const NavbarList: React.FC = () => {
