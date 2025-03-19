@@ -27,7 +27,24 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <header>
+          <nav className="sticky z-[100] h-[49px] w-full border-b border-gray-50 bg-foreground py-0 pl-1 pr-0 text-sm backdrop-blur-lg transition-all md:pl-2">
+            <div className="flex h-full justify-between p-2">
+              {/* <Logos />
+              <NavbarList /> */}
+            </div>
+          </nav>
+        </header>
+
+        <main className="flex min-h-screen flex-grow flex-col">
+          <div className="w-auto">{children}</div>;
+        </main>
+
+        <footer className="grid grid-cols-12 grid-rows-[1fr_10fr_1fr] bg-background text-foreground">
+          {/* <NatGeoLogo />
+          <FooterMenu />
+          <FooterCopyright /> */}
+        </footer>
       </body>
     </html>
   )
