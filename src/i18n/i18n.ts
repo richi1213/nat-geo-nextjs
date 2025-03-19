@@ -47,7 +47,7 @@ i18n.use(initReactI18next).init({
     },
   },
   lng: 'en',
-  fallbackLng: 'ka',
+  fallbackLng: 'en',
   defaultNS: 'header',
   ns: [
     'header',
@@ -60,6 +60,9 @@ i18n.use(initReactI18next).init({
     'editProfileForm',
     'notifications',
   ],
+  interpolation: {
+    escapeValue: false,
+  },
 })
 
-export { i18n }
+export default i18n
