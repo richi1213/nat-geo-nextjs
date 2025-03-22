@@ -74,3 +74,27 @@ export const login = async (formData: FormData): Promise<AuthResponse> => {
     }
   }
 }
+
+export const logout = async (): Promise<AuthResponse> => {
+  try {
+    const { error } = await supabase.auth.signOut()
+
+    if (error) throw error
+
+    return {
+      data: {
+        user: null,
+        session: null,
+      },
+      error: null,
+    }
+  } catch (error) {
+    return {
+      data: {
+        user: null,
+        session: null,
+      },
+      error: error as AuthError,
+    }
+  }
+}
