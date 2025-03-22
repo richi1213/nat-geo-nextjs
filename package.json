@@ -7,7 +7,8 @@
     "format": "prettier . --write",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "update-types": "bunx supabase gen types --lang=typescript --project-id llygfgzmjrtnslczavce --schema public > src/supabase/supabase.types.ts"
   },
   "dependencies": {
     "@radix-ui/react-checkbox": "^1.1.4",
@@ -44,6 +45,7 @@
     "eslint": "^9",
     "eslint-config-next": "15.2.3",
     "prettier": "3.5.3",
+    "supabase": "^2.19.7",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
