@@ -1,7 +1,11 @@
 import React from 'react'
 
 const SignUp = () => {
-  return <div>SignUp</div>
+  return (
+    <div>
+      <form></form>
+    </div>
+  )
 }
 
 export default SignUp
