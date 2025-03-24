@@ -18,27 +18,31 @@ import {
 import { EyeIcon, EyeOffIcon } from 'lucide-react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+import { useActionState, useState } from 'react'
+
+const initialState = {
+  email: '',
+  firstName: '',
+  lastName: '',
+  username: '',
+  password: '',
+}
 
 const SignUp = () => {
   const { t } = useTranslation('header')
 
+  const [showPassword, setShowPassword] = useState(false)
+
+  const [state, formAction, isPending] = useActionState(() => {}, initialState)
+
   const form = useForm<RegistrationSchema>({
     resolver: zodResolver(getRegistrationSchema(t)),
-    defaultValues: {
-      email: '',
-      firstName: '',
-      lastName: '',
-      username: '',
-      password: '',
-    },
   })
-
-  const onSubmit = async (values: RegistrationSchema) => {}
 
   return (
     <div>
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+        <form action={formAction} className="space-y-6">
           <FormField
             control={form.control}
             name="firstName"
