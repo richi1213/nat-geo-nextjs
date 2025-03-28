@@ -1,5 +1,7 @@
 'use client'
 
+import { checkIfUserExists } from '@/app/actions/auth'
+import { DEFAULT_LAYOUT_PATHS } from '@/app/enums'
 import {
   Button,
   Form,
@@ -9,18 +11,46 @@ import {
   FormMessage,
   Input,
 } from '@/components/ui'
-import { EmailSchema, getEmailSchema } from '@/lib/schemas/auth-schemas'
-import { zodResolver } from '@hookform/resolvers/zod'
-import React from 'react'
-import { useForm } from 'react-hook-form'
+import { AuthError, type AuthResponse } from '@supabase/supabase-js'
+import { useRouter } from 'next/router'
+import React, { useActionState } from 'react'
 import { useTranslation } from 'react-i18next'
+
+const initialState: AuthResponse = {
+  data: {
+    user: null,
+    session: null,
+  },
+  error: null,
+}
 
 const AuthPage = () => {
   const { t } = useTranslation('header')
+  const router = useRouter()
 
-  const form = useForm<EmailSchema>({
-    resolver: zodResolver(getEmailSchema(t)),
-  })
+  const [state, formAction, isPending] = useActionState<AuthResponse, FormData>(
+    async (prevState: AuthResponse, formData: FormData) => {
+      try {
+        const result = await checkIfUserExists(formData)
+
+        if (result.data) {
+          router.push(DEFAULT_LAYOUT_PATHS.SIGN_IN)
+        }
+
+        if (!result.data) {
+          router.push(DEFAULT_LAYOUT_PATHS.SIGN_UP)
+        }
+
+        return result
+      } catch (error) {
+        return {
+          data: { user: null, session: null },
+          error: error as AuthError,
+        }
+      }
+    },
+    initialState,
+  )
 
   return (
     <div className="mx-auto max-w-[440px] p-6">
@@ -28,11 +58,11 @@ const AuthPage = () => {
         <h2 className="mb-2 text-3xl font-semibold">
           {t('enter_your_email_to_continue')}
         </h2>
-        <p className="">{t('log_in_to_national_geographic')}</p>
-        <Form {...form}>
-          <form className="space-y-6 py-2">
+        <p>{t('log_in_to_national_geographic')}</p>
+        <Form>
+          <form className="space-y-6 py-2" action={formAction}>
             <FormField
-              control={form.control}
+              //   control={form.control}
               name="email"
               render={({ field }) => (
                 <FormItem>

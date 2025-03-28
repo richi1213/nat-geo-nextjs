@@ -1,9 +1,57 @@
 'use server'
 
-import { AuthError, type AuthResponse } from '@supabase/supabase-js'
+import { AuthError, User, type AuthResponse } from '@supabase/supabase-js'
 import { createClient } from '@/utils/supabase/client'
+import { getEmailSchema } from '@/lib/schemas/auth-schemas'
 
 const supabase = createClient()
+
+export const checkIfUserExists = async (
+  formData: FormData,
+): Promise<AuthResponse> => {
+  const email = formData.get('email') as string
+  const emailSchema = getEmailSchema()
+  const parseResult = emailSchema.safeParse({ email })
+
+  if (!parseResult.success) {
+    return {
+      data: { user: null, session: null },
+      error: new Error(parseResult.error.errors[0].message) as AuthError,
+    }
+  }
+
+  try {
+    const { data, error } = await supabase
+      .from('profiles')
+      .select('id, email')
+      .eq('email', email)
+      .single()
+
+    if (error) {
+      if (error.code === 'PGRST116') {
+        return { data: { user: null, session: null }, error: null }
+      }
+      return { data: { user: null, session: null }, error: null }
+    }
+
+    return {
+      data: {
+        user: {
+          id: data.id,
+          email: data.email,
+        } as User,
+        session: null,
+      },
+      error: null,
+    }
+  } catch (error) {
+    console.error('Error checking user existence:', error)
+    return {
+      data: { user: null, session: null },
+      error: new Error('Error checking user existence') as AuthError,
+    }
+  }
+}
 
 export const register = async (formData: FormData): Promise<AuthResponse> => {
   const email = formData.get('email') as string
@@ -13,6 +61,24 @@ export const register = async (formData: FormData): Promise<AuthResponse> => {
   const username = formData.get('username') as string
 
   try {
+    const emailFormData = new FormData()
+    emailFormData.set('email', email)
+
+    const userExists = await checkIfUserExists(emailFormData)
+
+    if (userExists) {
+      return {
+        data: {
+          user: null,
+          session: null,
+        },
+        error: {
+          name: 'AuthError',
+          message: 'User already exists',
+        } as AuthError,
+      }
+    }
+
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
