@@ -2,19 +2,13 @@
 
 import { checkIfUserExists } from '@/app/actions/auth'
 import { DEFAULT_LAYOUT_PATHS } from '@/app/enums'
-import {
-  Button,
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormMessage,
-  Input,
-} from '@/components/ui'
+import { Button, Input } from '@/components/ui'
 import { AuthError, type AuthResponse } from '@supabase/supabase-js'
-import { useRouter } from 'next/router'
+import { useRouter } from 'next/navigation'
+import Form from 'next/form'
 import React, { useActionState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useForm } from 'react-hook-form'
 
 const initialState: AuthResponse = {
   data: {
@@ -52,6 +46,11 @@ const AuthPage = () => {
     initialState,
   )
 
+  const { register } = useForm({
+    values: state.data,
+    mode: 'onBlur',
+  })
+
   return (
     <div className="mx-auto max-w-[440px] p-6">
       <div className="space-y-6 text-secondary">
@@ -59,35 +58,30 @@ const AuthPage = () => {
           {t('enter_your_email_to_continue')}
         </h2>
         <p>{t('log_in_to_national_geographic')}</p>
-        <Form>
-          <form className="space-y-6 py-2" action={formAction}>
-            <FormField
-              //   control={form.control}
-              name="email"
-              render={({ field }) => (
-                <FormItem>
-                  <FormControl>
-                    <Input
-                      {...field}
-                      type="email"
-                      placeholder={t('email')}
-                      className="h-12 bg-gray-100"
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <Button
-              type="submit"
-              className="h-12 w-full bg-primary hover:bg-primary-foreground hover:text-foreground"
-            >
-              {t('continue')}
-            </Button>
-          </form>
+
+        <Form className="space-y-6 py-2" action={formAction}>
+          <Input
+            {...register('user.email')}
+            type="email"
+            name="email"
+            placeholder={t('email')}
+            className="h-12 bg-gray-100"
+          />
+          {state.error?.message ? (
+            <p role="alert">{state.error.message}</p>
+          ) : null}
+
+          <Button
+            type="submit"
+            disabled={isPending}
+            className="h-12 w-full bg-primary hover:bg-primary-foreground hover:text-foreground"
+          >
+            {t('continue')}
+          </Button>
         </Form>
       </div>
     </div>
   )
 }
+
 export default AuthPage
