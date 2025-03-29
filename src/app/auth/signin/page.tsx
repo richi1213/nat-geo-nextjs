@@ -1,7 +1,91 @@
-import React from 'react'
+'use client'
+
+import { signIn } from '@/app/actions/auth'
+import { DEFAULT_LAYOUT_PATHS } from '@/app/enums'
+import { Button, Input } from '@/components/ui'
+import { initialState } from '@/lib/utils'
+import { AuthError, type AuthResponse } from '@supabase/supabase-js'
+import { EyeIcon, EyeOffIcon } from 'lucide-react'
+import Form from 'next/form'
+import { useRouter } from 'next/navigation'
+import React, { useActionState, useState } from 'react'
+import { useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
+import { toast } from 'sonner'
 
 const SignIn = () => {
-  return <div>SignIn</div>
+  const { t } = useTranslation(['header', 'notifications'])
+
+  const router = useRouter()
+
+  const [showPassword, setShowPassword] = useState(false)
+  const [state, formAction, isPending] = useActionState<AuthResponse, FormData>(
+    async (prevState: AuthResponse, formData: FormData) => {
+      try {
+        const result: AuthResponse = await signIn(formData)
+
+        if (result.data.user) {
+          toast.success(t('successfully_logged_in'))
+          router.push(DEFAULT_LAYOUT_PATHS.HOME)
+        }
+
+        return result
+      } catch (error) {
+        return {
+          data: { user: null, session: null },
+          error: error as AuthError,
+        }
+      }
+    },
+    initialState,
+  )
+
+  const { register } = useForm({
+    values: state.data.user?.user_metadata,
+    mode: 'onBlur',
+    defaultValues: { password: '' },
+  })
+
+  return (
+    <>
+      <div className='mb-8 text-secondary'>
+        <h2 className='mb-2 text-2xl font-semibold'>
+          {t('good_news_my_disney_account')}
+        </h2>
+      </div>
+
+      <Form action={formAction} className='space-y-6'>
+        <div className='relative'>
+          <Input
+            {...register('password')}
+            name='password'
+            placeholder={t('placeholder_password')}
+            className='h-12 bg-gray-100 pr-10'
+            type={showPassword ? 'text' : 'password'}
+          />
+          <button
+            type='button'
+            onClick={() => setShowPassword(!showPassword)}
+            className='absolute right-3 top-1/2 -translate-y-1/2'
+          >
+            {showPassword ? (
+              <EyeOffIcon className='h-5 w-5 ' />
+            ) : (
+              <EyeIcon className='h-5 w-5 ' />
+            )}
+          </button>
+        </div>
+
+        <Button
+          type='submit'
+          className='h-12 w-full bg-primary text-base font-semibold hover:bg-primary-foreground hover:text-foreground'
+          disabled={isPending}
+        >
+          {t('agree_and_continue')}
+        </Button>
+      </Form>
+    </>
+  )
 }
 
 export default SignIn

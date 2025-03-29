@@ -19,14 +19,13 @@ const SignUp = () => {
   const router = useRouter()
 
   const [showPassword, setShowPassword] = useState(false)
-
   const [state, formAction, isPending] = useActionState<AuthResponse, FormData>(
     async (prevState: AuthResponse, formData: FormData) => {
       try {
         const result: AuthResponse = await signUp(formData)
 
         if (result.data.user) {
-          toast.success(t('successfully_logged_in'))
+          toast.success(t('successfully_signed_up'))
           router.push(DEFAULT_LAYOUT_PATHS.HOME)
         }
 
@@ -54,6 +53,12 @@ const SignUp = () => {
 
   return (
     <>
+      <div className='mb-8 text-secondary'>
+        <h2 className='mb-2 text-2xl font-semibold'>
+          {t('create_account_title')}
+        </h2>
+      </div>
+
       <Form action={formAction} className='space-y-6'>
         <Input
           {...register('firstName')}
