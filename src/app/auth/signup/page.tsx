@@ -53,59 +53,59 @@ const SignUp = () => {
   })
 
   return (
-    <div>
-      <Form action={formAction} className="space-y-6">
+    <>
+      <Form action={formAction} className='space-y-6'>
         <Input
           {...register('firstName')}
           placeholder={t('placeholder_first_name')}
-          className="h-12 bg-gray-100"
-          name="firstName"
+          className='h-12 bg-gray-100'
+          name='firstName'
         />
 
         <Input
           {...register('lastName')}
-          name="lastName"
+          name='lastName'
           placeholder={t('placeholder_last_name')}
-          className="h-12 bg-gray-100"
+          className='h-12 bg-gray-100'
         />
 
         <Input
           {...register('userName')}
-          name="userName"
+          name='userName'
           placeholder={t('placeholder_username')}
-          className="h-12 bg-gray-100"
+          className='h-12 bg-gray-100'
         />
 
-        <div className="relative">
+        <div className='relative'>
           <Input
             {...register('password')}
-            name="password"
+            name='password'
             placeholder={t('placeholder_password')}
-            className="h-12 bg-gray-100 pr-10"
+            className='h-12 bg-gray-100 pr-10'
             type={showPassword ? 'text' : 'password'}
           />
           <button
-            type="button"
+            type='button'
             onClick={() => setShowPassword(!showPassword)}
-            className="absolute right-3 top-1/2 -translate-y-1/2"
+            className='absolute right-3 top-1/2 -translate-y-1/2'
           >
             {showPassword ? (
-              <EyeOffIcon className="h-5 w-5 " />
+              <EyeOffIcon className='h-5 w-5 ' />
             ) : (
-              <EyeIcon className="h-5 w-5 " />
+              <EyeIcon className='h-5 w-5 ' />
             )}
           </button>
         </div>
 
         <Button
-          type="submit"
-          className="h-12 w-full bg-primary text-base font-semibold hover:bg-primary-foreground hover:text-foreground"
+          type='submit'
+          className='h-12 w-full bg-primary text-base font-semibold hover:bg-primary-foreground hover:text-foreground'
           disabled={isPending}
         >
           {t('agree_and_continue')}
         </Button>
       </Form>
-    </div>
+    </>
   )
 }
 

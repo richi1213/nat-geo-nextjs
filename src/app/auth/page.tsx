@@ -46,34 +46,32 @@ const AuthPage = () => {
   })
 
   return (
-    <div className="mx-auto max-w-[440px] p-6">
-      <div className="space-y-6 text-secondary">
-        <h2 className="mb-2 text-3xl font-semibold">
-          {t('enter_your_email_to_continue')}
-        </h2>
-        <p>{t('log_in_to_national_geographic')}</p>
+    <div className="space-y-6 text-secondary">
+      <h2 className="mb-2 text-3xl font-semibold">
+        {t('enter_your_email_to_continue')}
+      </h2>
+      <p>{t('log_in_to_national_geographic')}</p>
 
-        <Form className="space-y-6 py-2" action={formAction}>
-          <Input
-            {...register('user.email')}
-            type="email"
-            name="email"
-            placeholder={t('email')}
-            className="h-12 bg-gray-100"
-          />
-          {state.error?.message ? (
-            <p role="alert">{state.error.message}</p>
-          ) : null}
+      <Form className="space-y-6 py-2" action={formAction}>
+        <Input
+          {...register('user.email')}
+          type="email"
+          name="email"
+          placeholder={t('email')}
+          className="h-12 bg-gray-100"
+        />
+        {state.error?.message ? (
+          <p role="alert">{state.error.message}</p>
+        ) : null}
 
-          <Button
-            type="submit"
-            disabled={isPending}
-            className="h-12 w-full bg-primary hover:bg-primary-foreground hover:text-foreground"
-          >
-            {t('continue')}
-          </Button>
-        </Form>
-      </div>
+        <Button
+          type="submit"
+          disabled={isPending}
+          className="h-12 w-full bg-primary hover:bg-primary-foreground hover:text-foreground"
+        >
+          {t('continue')}
+        </Button>
+      </Form>
     </div>
   )
 }
