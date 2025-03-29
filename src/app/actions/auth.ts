@@ -53,7 +53,7 @@ export const checkIfUserExists = async (
   }
 }
 
-export const register = async (formData: FormData): Promise<AuthResponse> => {
+export const signUp = async (formData: FormData): Promise<AuthResponse> => {
   const email = formData.get('email') as string
   const password = formData.get('password') as string
   const first_name = formData.get('first_name') as string
@@ -66,7 +66,7 @@ export const register = async (formData: FormData): Promise<AuthResponse> => {
 
     const userExists = await checkIfUserExists(emailFormData)
 
-    if (userExists) {
+    if (userExists.data.user) {
       return {
         data: {
           user: null,
@@ -111,7 +111,7 @@ export const register = async (formData: FormData): Promise<AuthResponse> => {
   }
 }
 
-export const login = async (formData: FormData): Promise<AuthResponse> => {
+export const signIn = async (formData: FormData): Promise<AuthResponse> => {
   const email = formData.get('email') as string
   const password = formData.get('password') as string
 
@@ -141,7 +141,7 @@ export const login = async (formData: FormData): Promise<AuthResponse> => {
   }
 }
 
-export const logout = async (): Promise<AuthResponse> => {
+export const signOut = async (): Promise<AuthResponse> => {
   try {
     const { error } = await supabase.auth.signOut()
 

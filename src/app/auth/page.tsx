@@ -9,14 +9,7 @@ import Form from 'next/form'
 import React, { useActionState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useForm } from 'react-hook-form'
-
-const initialState: AuthResponse = {
-  data: {
-    user: null,
-    session: null,
-  },
-  error: null,
-}
+import { initialState } from '@/lib/utils'
 
 const AuthPage = () => {
   const { t } = useTranslation('header')
@@ -47,6 +40,9 @@ const AuthPage = () => {
   const { register } = useForm({
     values: state.data,
     mode: 'onBlur',
+    defaultValues: {
+      user: { email: '' },
+    },
   })
 
   return (
