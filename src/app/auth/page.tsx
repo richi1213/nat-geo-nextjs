@@ -21,9 +21,13 @@ const AuthPage = () => {
         const result = await checkIfUserExists(formData)
 
         if (result.data.user) {
-          router.push(DEFAULT_LAYOUT_PATHS.SIGN_IN)
+          router.push(
+            `${DEFAULT_LAYOUT_PATHS.SIGN_IN}?email=${encodeURIComponent(formData.get('email') as string)}`,
+          )
         } else if (!result.data.user) {
-          router.push(DEFAULT_LAYOUT_PATHS.SIGN_UP)
+          router.push(
+            `${DEFAULT_LAYOUT_PATHS.SIGN_UP}?email=${encodeURIComponent(formData.get('email') as string)}`,
+          )
         }
 
         return result

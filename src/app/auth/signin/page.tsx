@@ -7,7 +7,7 @@ import { initialState } from '@/lib/utils'
 import { AuthError, type AuthResponse } from '@supabase/supabase-js'
 import { EyeIcon, EyeOffIcon } from 'lucide-react'
 import Form from 'next/form'
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import React, { useActionState, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -15,12 +15,21 @@ import { toast } from 'sonner'
 
 const SignIn = () => {
   const { t } = useTranslation(['header', 'notifications'])
-
   const router = useRouter()
-
+  const searchParams = useSearchParams()
   const [showPassword, setShowPassword] = useState(false)
+
+  const email = searchParams.get('email')
+
+  console.log(email)
+
   const [state, formAction, isPending] = useActionState<AuthResponse, FormData>(
     async (prevState: AuthResponse, formData: FormData) => {
+      if (email) {
+        formData.set('email', email)
+      }
+
+      console.log(formData)
       try {
         const result: AuthResponse = await signIn(formData)
 
