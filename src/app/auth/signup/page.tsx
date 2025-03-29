@@ -2,15 +2,7 @@
 
 import { register } from '@/app/actions/auth'
 import { zodResolver } from '@hookform/resolvers/zod'
-import {
-  Button,
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormMessage,
-  Input,
-} from '@/components/ui'
+import { Button, Input } from '@/components/ui'
 import {
   getRegistrationSchema,
   RegistrationSchema,

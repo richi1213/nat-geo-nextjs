@@ -27,11 +27,9 @@ const AuthPage = () => {
       try {
         const result = await checkIfUserExists(formData)
 
-        if (result.data) {
+        if (result.data.user) {
           router.push(DEFAULT_LAYOUT_PATHS.SIGN_IN)
-        }
-
-        if (!result.data) {
+        } else if (!result.data.user) {
           router.push(DEFAULT_LAYOUT_PATHS.SIGN_UP)
         }
 
