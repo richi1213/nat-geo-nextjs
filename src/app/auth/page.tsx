@@ -3,7 +3,7 @@
 import { checkIfUserExists } from '@/app/actions/auth'
 import { DEFAULT_LAYOUT_PATHS } from '@/app/enums'
 import { Button, Input } from '@/components/ui'
-import { AuthError, type AuthResponse } from '@supabase/supabase-js'
+import { AuthError, type User, type AuthResponse } from '@supabase/supabase-js'
 import { useRouter } from 'next/navigation'
 import Form from 'next/form'
 import React, { useActionState } from 'react'
@@ -17,8 +17,6 @@ const AuthPage = () => {
   const { t } = useTranslation('header')
   const router = useRouter()
   const [email, setEmail] = useAtom(emailAtom)
-
-  console.log('EMAIL', email)
 
   const [state, formAction, isPending] = useActionState<AuthResponse, FormData>(
     async (prevState: AuthResponse, formData: FormData) => {
@@ -46,10 +44,10 @@ const AuthPage = () => {
   )
 
   const { register } = useForm({
-    values: state.data,
+    values: state.data.user as User,
     mode: 'onBlur',
     defaultValues: {
-      user: { email: email || '' },
+      email: email || '',
     },
   })
 
@@ -62,7 +60,7 @@ const AuthPage = () => {
 
       <Form className='space-y-6 py-2' action={formAction}>
         <Input
-          {...register('user.email')}
+          {...register('email')}
           type='email'
           name='email'
           placeholder={t('email')}

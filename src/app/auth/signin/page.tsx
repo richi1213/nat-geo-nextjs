@@ -31,13 +31,13 @@ const SignIn = () => {
         formData.set('email', email)
       }
 
-      console.log(formData)
       try {
         const result: AuthResponse = await signIn(formData)
 
         if (result.data.user) {
           toast.success(t('successfully_logged_in'))
           router.push(DEFAULT_LAYOUT_PATHS.HOME)
+          localStorage.removeItem('authEmail')
         }
 
         return result
