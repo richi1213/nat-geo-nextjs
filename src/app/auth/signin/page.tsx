@@ -2,12 +2,15 @@
 
 import { signIn } from '@/app/actions/auth'
 import { DEFAULT_LAYOUT_PATHS } from '@/app/enums'
+import { emailAtom } from '@/atoms/email-atom'
 import { Button, Input } from '@/components/ui'
 import { initialState } from '@/lib/utils'
 import { AuthError, type AuthResponse } from '@supabase/supabase-js'
+import { useAtomValue } from 'jotai'
 import { EyeIcon, EyeOffIcon } from 'lucide-react'
 import Form from 'next/form'
-import { useRouter, useSearchParams } from 'next/navigation'
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import React, { useActionState, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -16,10 +19,9 @@ import { toast } from 'sonner'
 const SignIn = () => {
   const { t } = useTranslation(['header', 'notifications'])
   const router = useRouter()
-  const searchParams = useSearchParams()
   const [showPassword, setShowPassword] = useState(false)
 
-  const email = searchParams.get('email')
+  const email = useAtomValue(emailAtom)
 
   console.log(email)
 
@@ -61,6 +63,16 @@ const SignIn = () => {
         <h2 className='mb-2 text-2xl font-semibold'>
           {t('good_news_my_disney_account')}
         </h2>
+        <p>
+          {t('log_in_with_my_disney')} <br />
+          <span className='font-semibold'>{email}</span>{' '}
+          <Link
+            href={`/${DEFAULT_LAYOUT_PATHS.AUTH}`}
+            className='text-blue-600 hover:underline'
+          >
+            {t('edit')}
+          </Link>
+        </p>
       </div>
 
       <Form action={formAction} className='space-y-6'>

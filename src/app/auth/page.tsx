@@ -10,24 +10,28 @@ import React, { useActionState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useForm } from 'react-hook-form'
 import { initialState } from '@/lib/utils'
+import { useAtom } from 'jotai'
+import { emailAtom } from '@/atoms/email-atom'
 
 const AuthPage = () => {
   const { t } = useTranslation('header')
   const router = useRouter()
+  const [email, setEmail] = useAtom(emailAtom)
+
+  console.log('EMAIL', email)
 
   const [state, formAction, isPending] = useActionState<AuthResponse, FormData>(
     async (prevState: AuthResponse, formData: FormData) => {
       try {
         const result = await checkIfUserExists(formData)
 
+        const emailValue = formData.get('email') as string
+        setEmail(emailValue)
+
         if (result.data.user) {
-          router.push(
-            `${DEFAULT_LAYOUT_PATHS.SIGN_IN}?email=${encodeURIComponent(formData.get('email') as string)}`,
-          )
+          router.push(DEFAULT_LAYOUT_PATHS.SIGN_IN)
         } else if (!result.data.user) {
-          router.push(
-            `${DEFAULT_LAYOUT_PATHS.SIGN_UP}?email=${encodeURIComponent(formData.get('email') as string)}`,
-          )
+          router.push(DEFAULT_LAYOUT_PATHS.SIGN_UP)
         }
 
         return result
@@ -45,7 +49,7 @@ const AuthPage = () => {
     values: state.data,
     mode: 'onBlur',
     defaultValues: {
-      user: { email: '' },
+      user: { email: email || '' },
     },
   })
 
