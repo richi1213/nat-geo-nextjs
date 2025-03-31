@@ -38,7 +38,7 @@ const SignIn = () => {
           localStorage.removeItem('authEmail')
           console.log(result)
         } else {
-          toast.error(t('failed_to_login', { ns: 'notifications' }))
+          toast.error(result.error?.message)
         }
 
         return result
@@ -87,10 +87,6 @@ const SignIn = () => {
             className='h-12 bg-gray-100 pr-10'
             type={showPassword ? 'text' : 'password'}
           />
-          {state.error?.message && (
-            <p className='text-destructive text-sm'>{state.error?.message}</p>
-          )}
-
           <button
             type='button'
             onClick={() => setShowPassword(!showPassword)}
@@ -104,6 +100,9 @@ const SignIn = () => {
           </button>
         </div>
 
+        {state.error?.message && (
+          <p className='text-destructive text-sm'>{state.error?.message}</p>
+        )}
         <Button
           type='submit'
           className='h-12 w-full bg-primary text-base font-semibold hover:bg-primary-foreground hover:text-foreground'
