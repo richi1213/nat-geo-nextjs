@@ -17,7 +17,7 @@ import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 
 const SignIn = () => {
-  const { t } = useTranslation(['header', 'notifications'])
+  const { t } = useTranslation('header')
   const router = useRouter()
   const [showPassword, setShowPassword] = useState(false)
 
@@ -33,10 +33,12 @@ const SignIn = () => {
         const result: AuthResponse = await signIn(formData)
 
         if (result.data.user) {
-          toast.success(t('successfully_logged_in'))
+          toast.success(t('successfully_logged_in', { ns: 'notifications' }))
           router.push(DEFAULT_LAYOUT_PATHS.HOME)
           localStorage.removeItem('authEmail')
           console.log(result)
+        } else {
+          toast.error(t('failed_to_login', { ns: 'notifications' }))
         }
 
         return result
