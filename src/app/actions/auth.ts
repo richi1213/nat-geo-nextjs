@@ -1,18 +1,18 @@
 'use server'
 
 import { AuthError, User, type AuthResponse } from '@supabase/supabase-js'
-import { createClient } from '@/utils/supabase/client'
+import { createClient } from '@/utils/supabase/server'
 import {
   getEmailSchema,
   getLoginSchema,
   getRegistrationSchema,
 } from '@/lib/schemas/auth-schemas'
 
-const supabase = createClient()
-
 export const checkIfUserExists = async (
   formData: FormData,
 ): Promise<AuthResponse> => {
+  const supabase = await createClient()
+
   const email = formData.get('email') as string
 
   const emailSchema = getEmailSchema()
@@ -59,6 +59,8 @@ export const checkIfUserExists = async (
 }
 
 export const signUp = async (formData: FormData): Promise<AuthResponse> => {
+  const supabase = await createClient()
+
   const email = formData.get('email') as string
   const password = formData.get('password') as string
   const first_name = formData.get('first_name') as string
@@ -136,6 +138,8 @@ export const signUp = async (formData: FormData): Promise<AuthResponse> => {
 }
 
 export const signIn = async (formData: FormData): Promise<AuthResponse> => {
+  const supabase = await createClient()
+
   const email = formData.get('email') as string
   const password = formData.get('password') as string
 
@@ -180,6 +184,8 @@ export const signIn = async (formData: FormData): Promise<AuthResponse> => {
 }
 
 export const signOut = async (): Promise<AuthResponse> => {
+  const supabase = await createClient()
+
   try {
     const { error } = await supabase.auth.signOut()
 

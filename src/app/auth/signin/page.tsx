@@ -23,8 +23,6 @@ const SignIn = () => {
 
   const email = useAtomValue(emailAtom)
 
-  console.log(email)
-
   const [state, formAction, isPending] = useActionState<AuthResponse, FormData>(
     async (prevState: AuthResponse, formData: FormData) => {
       if (email) {
@@ -38,6 +36,7 @@ const SignIn = () => {
           toast.success(t('successfully_logged_in'))
           router.push(DEFAULT_LAYOUT_PATHS.HOME)
           localStorage.removeItem('authEmail')
+          console.log(result)
         }
 
         return result
@@ -90,9 +89,9 @@ const SignIn = () => {
             className='absolute right-3 top-1/2 -translate-y-1/2'
           >
             {showPassword ? (
-              <EyeOffIcon className='h-5 w-5 ' />
+              <EyeOffIcon className='h-5 w-5' />
             ) : (
-              <EyeIcon className='h-5 w-5 ' />
+              <EyeIcon className='h-5 w-5' />
             )}
           </button>
         </div>
