@@ -58,6 +58,8 @@ const SignIn = () => {
     defaultValues: { password: '' },
   })
 
+  console.log(state)
+
   return (
     <>
       <div className='mb-8 text-secondary'>
@@ -85,6 +87,10 @@ const SignIn = () => {
             className='h-12 bg-gray-100 pr-10'
             type={showPassword ? 'text' : 'password'}
           />
+          {state.error?.message && (
+            <p className='text-destructive text-sm'>{state.error?.message}</p>
+          )}
+
           <button
             type='button'
             onClick={() => setShowPassword(!showPassword)}
