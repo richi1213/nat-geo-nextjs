@@ -20,7 +20,7 @@ const AuthPage = () => {
   const [email, setEmail] = useAtom(emailAtom)
   const [isPending, startTransition] = useTransition()
 
-  const [state, formAction] = useActionState<AuthResponse, FormData>(
+  const [, formAction] = useActionState<AuthResponse, FormData>(
     async (prevState: AuthResponse, formData: FormData) => {
       try {
         const result = await checkIfUserExists(formData)
@@ -73,16 +73,13 @@ const AuthPage = () => {
           placeholder={t('email')}
           className='h-12 bg-gray-100'
         />
+
         {formState.errors.email ? (
           <p className='text-destructive text-sm' role='alert'>
             {formState.errors.email.message}
           </p>
         ) : null}
-        {state.error?.message ? (
-          <p className='text-destructive text-sm' role='alert'>
-            {state.error.message}
-          </p>
-        ) : null}
+
         <Button
           type='submit'
           disabled={formState.isSubmitting || isPending}

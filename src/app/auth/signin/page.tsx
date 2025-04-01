@@ -4,14 +4,15 @@ import { signIn } from '@/app/actions/auth'
 import { DEFAULT_LAYOUT_PATHS } from '@/app/enums'
 import { emailAtom } from '@/atoms/email-atom'
 import { Button, Input } from '@/components/ui'
+import { getLoginSchema, type LoginSchema } from '@/lib/schemas/auth-schemas'
 import { initialState } from '@/lib/utils'
+import { zodResolver } from '@hookform/resolvers/zod'
 import { AuthError, type AuthResponse } from '@supabase/supabase-js'
 import { useAtomValue } from 'jotai'
 import { EyeIcon, EyeOffIcon } from 'lucide-react'
-import Form from 'next/form'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import React, { useActionState, useState } from 'react'
+import { useActionState, useState, useTransition } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
@@ -20,15 +21,12 @@ const SignIn = () => {
   const { t } = useTranslation('header')
   const router = useRouter()
   const [showPassword, setShowPassword] = useState(false)
+  const [isPending, startTransition] = useTransition()
 
   const email = useAtomValue(emailAtom)
 
-  const [state, formAction, isPending] = useActionState<AuthResponse, FormData>(
+  const [, formAction] = useActionState<AuthResponse, FormData>(
     async (prevState: AuthResponse, formData: FormData) => {
-      if (email) {
-        formData.set('email', email)
-      }
-
       try {
         const result: AuthResponse = await signIn(formData)
 
@@ -52,13 +50,21 @@ const SignIn = () => {
     initialState,
   )
 
-  const { register } = useForm({
-    values: state.data.user?.user_metadata,
+  const { register, handleSubmit, formState } = useForm<LoginSchema>({
     mode: 'onBlur',
-    defaultValues: { password: '' },
+    defaultValues: { password: '', email: email ?? '' },
+    resolver: zodResolver(getLoginSchema(t)),
   })
 
-  console.log(state)
+  const onSubmit = handleSubmit((data) => {
+    const formData = new FormData()
+    formData.append('email', email ?? '')
+    formData.append('password', data.password)
+
+    startTransition(() => {
+      formAction(formData)
+    })
+  })
 
   return (
     <>
@@ -78,7 +84,7 @@ const SignIn = () => {
         </p>
       </div>
 
-      <Form action={formAction} className='space-y-6'>
+      <form className='space-y-6' onSubmit={onSubmit}>
         <div className='relative'>
           <Input
             {...register('password')}
@@ -100,17 +106,19 @@ const SignIn = () => {
           </button>
         </div>
 
-        {state.error?.message && (
-          <p className='text-destructive text-sm'>{state.error?.message}</p>
+        {formState.errors.password && (
+          <p className='text-destructive text-sm'>
+            {formState.errors.password.message}
+          </p>
         )}
         <Button
           type='submit'
           className='h-12 w-full bg-primary text-base font-semibold hover:bg-primary-foreground hover:text-foreground'
-          disabled={isPending}
+          disabled={formState.isSubmitting || isPending}
         >
           {t('agree_and_continue')}
         </Button>
-      </Form>
+      </form>
     </>
   )
 }
