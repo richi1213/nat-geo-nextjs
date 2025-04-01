@@ -3,7 +3,7 @@
 import { checkIfUserExists } from '@/app/actions/auth'
 import { DEFAULT_LAYOUT_PATHS } from '@/app/enums'
 import { Button, Input } from '@/components/ui'
-import { AuthError, type User, type AuthResponse } from '@supabase/supabase-js'
+import { AuthError, type AuthResponse } from '@supabase/supabase-js'
 import { useRouter } from 'next/navigation'
 import Form from 'next/form'
 import React, { useActionState } from 'react'
@@ -12,6 +12,8 @@ import { useForm } from 'react-hook-form'
 import { initialState } from '@/lib/utils'
 import { useAtom } from 'jotai'
 import { emailAtom } from '@/atoms/email-atom'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { type EmailSchema, getEmailSchema } from '@/lib/schemas/auth-schemas'
 
 const AuthPage = () => {
   const { t } = useTranslation('header')
@@ -29,7 +31,7 @@ const AuthPage = () => {
         if (result.data.user) {
           router.push(DEFAULT_LAYOUT_PATHS.SIGN_IN)
         } else if (!result.data.user) {
-          router.push(DEFAULT_LAYOUT_PATHS.SIGN_UP)
+          // router.push(DEFAULT_LAYOUT_PATHS.SIGN_UP)
         }
 
         return result
@@ -43,12 +45,13 @@ const AuthPage = () => {
     initialState,
   )
 
-  const { register } = useForm({
-    values: state.data.user as User,
+  const { register } = useForm<EmailSchema>({
     mode: 'onBlur',
     defaultValues: {
       email: email || '',
     },
+    values: { email: state.data.user?.email ?? '' },
+    resolver: zodResolver(getEmailSchema(t)),
   })
 
   return (
@@ -67,7 +70,9 @@ const AuthPage = () => {
           className='h-12 bg-gray-100'
         />
         {state.error?.message ? (
-          <p role='alert'>{state.error.message}</p>
+          <p className='text-destructive text-sm' role='alert'>
+            {state.error.message}
+          </p>
         ) : null}
 
         <Button
