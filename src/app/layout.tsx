@@ -4,6 +4,7 @@ import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
 import { Toaster } from '@/components/ui'
 import { I18nProvider } from '@/i18n/i18n-provider'
+import { ThemeProvider } from '@/components/theme/theme-provider'
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -21,20 +22,22 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang='en' suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <I18nProvider>
-          <header>
-            <Navbar />
-          </header>
-          <main className="flex min-h-screen flex-grow flex-col">
-            <div className="w-auto">{children}</div>
-          </main>
-          <Toaster />
-          <Footer />
-        </I18nProvider>
+        <ThemeProvider>
+          <I18nProvider>
+            <header>
+              <Navbar />
+            </header>
+            <main className='flex min-h-screen flex-grow flex-col'>
+              <div className='w-auto'>{children}</div>
+            </main>
+            <Toaster />
+            <Footer />
+          </I18nProvider>
+        </ThemeProvider>
       </body>
     </html>
   )

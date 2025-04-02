@@ -14,6 +14,8 @@ import {
 } from '@/components/ui/nat-geo'
 import { useTranslation } from 'react-i18next'
 import { DEFAULT_LAYOUT_PATHS } from '@/app/enums'
+import { LanguagePicker } from '@/components/navbar/components/language-picker'
+import { ThemeToggler } from '@/components/navbar/components/theme-toggler'
 
 export const NavbarList: React.FC = () => {
   const { firstName } = useGetMe()
@@ -64,12 +66,12 @@ export const NavbarList: React.FC = () => {
           </a>
         </LinkButton>
       </li>
-      {/* <li>
+      <li>
         <LanguagePicker />
       </li>
       <li className='hidden xl:block'>
         <ThemeToggler />
-      </li> */}
+      </li>
       {/* <li>
         <MenuSheet>
           <MenuButton className='min-w-8 gap-1'>
