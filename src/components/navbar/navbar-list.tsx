@@ -1,10 +1,10 @@
 'use client'
 
 import { useGetMe } from '@/hooks/auth/use-get-me'
-import { Search } from 'lucide-react'
+import { ChevronsDown, Search } from 'lucide-react'
 import {
   //   LanguagePicker,
-  //   MenuSheet,
+  // MenuSheet,
   //   AuthSheet,
   //   UserMenu,
   //   ThemeToggler,
@@ -16,6 +16,7 @@ import { useTranslation } from 'react-i18next'
 import { DEFAULT_LAYOUT_PATHS } from '@/app/enums'
 import { LanguagePicker } from '@/components/navbar/components/language-picker'
 import { ThemeToggler } from '@/components/navbar/components/theme-toggler'
+import { MenuSheet } from '@/components/navbar/components/menu-sheet'
 
 export const NavbarList: React.FC = () => {
   const { firstName } = useGetMe()
@@ -72,14 +73,14 @@ export const NavbarList: React.FC = () => {
       <li className='hidden xl:block'>
         <ThemeToggler />
       </li>
-      {/* <li>
+      <li>
         <MenuSheet>
           <MenuButton className='min-w-8 gap-1'>
             <span className='hidden md:block'>{t('menu')}</span>
             <ChevronsDown className='font-medium' />
           </MenuButton>
         </MenuSheet>
-      </li> */}
+      </li>
     </ul>
   )
 }

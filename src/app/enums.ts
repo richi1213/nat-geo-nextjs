@@ -12,3 +12,12 @@ export enum DEFAULT_LAYOUT_PATHS {
   SINGLE_ARTICLE = `${ARTICLE}/${ARTICLE_SLUG}`,
   NOT_FOUND = '*',
 }
+
+export enum ArticleCategories {
+  IMPACT = 'impact',
+  ANIMALS = 'animals',
+  ENVIRONMENT = 'environment',
+  HISTORY = 'history',
+  SCIENCE = 'science',
+  TRAVEL = 'travel',
+}
