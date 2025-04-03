@@ -1,7 +1,7 @@
 'use client'
 
 import { useGetMe } from '@/hooks/auth/use-get-me'
-import { ChevronsDown, Search } from 'lucide-react'
+import { Search } from 'lucide-react'
 import {
   //   LanguagePicker,
   //   MenuSheet,
