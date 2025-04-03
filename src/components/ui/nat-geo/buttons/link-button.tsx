@@ -15,11 +15,11 @@ const linkButtonVariants = cva(
       },
       variant: {
         default:
-          'bg-background hover:bg-primary hover:text-primary-foreground bg-gradient-to-r from-primary to-primary text-foreground',
+          'bg-background hover:bg-primary hover:text-primary-foreground bg-linear-to-r from-primary to-primary text-foreground',
         alternate:
-          'bg-primary hover:bg-foreground hover:text-background bg-gradient-to-r from-foreground to-foreground text-primary-foreground',
+          'bg-primary hover:bg-foreground hover:text-background bg-linear-to-r from-foreground to-foreground text-primary-foreground',
         penguin:
-          'bg-foreground text-primary-foreground hover:text-foreground hover:bg-background bg-gradient-to-r from-background to-background border-2 border-background',
+          'bg-foreground text-primary-foreground hover:text-foreground hover:bg-background bg-linear-to-r from-background to-background border-2 border-background',
       },
     },
     defaultVariants: {
@@ -52,7 +52,7 @@ export const LinkButton: React.FC<LinkButtonProps> = ({
 
   if (to)
     return (
-      <Link href={to} className="inline-block">
+      <Link href={to} className='inline-block'>
         {buttonContent}
       </Link>
     )

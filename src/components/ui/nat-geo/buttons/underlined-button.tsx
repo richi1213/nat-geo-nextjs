@@ -14,7 +14,7 @@ const underlinedButtonVariants = cva(
       },
       variant: {
         default:
-          'border-b-2 border-primary bg-gradient-to-t from-primary to-primary bg-[length:100%_0] bg-bottom bg-no-repeat text-sm transition-all duration-200 ease-in-out hover:bg-[length:100%_100%] hover:bg-primary',
+          'border-b-2 border-primary bg-linear-to-t from-primary to-primary bg-[length:100%_0] bg-bottom bg-no-repeat text-sm transition-all duration-200 ease-in-out hover:bg-[length:100%_100%] hover:bg-primary',
       },
     },
     defaultVariants: {

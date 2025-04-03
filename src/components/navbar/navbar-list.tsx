@@ -22,7 +22,7 @@ export const NavbarList: React.FC = () => {
   const { t } = useTranslation('header')
 
   return (
-    <ul className='flex h-full items-center gap-5'>
+    <ul className='flex h-full items-center gap-5 text-primary-foreground'>
       <li>
         {/* <UserMenu>
 
