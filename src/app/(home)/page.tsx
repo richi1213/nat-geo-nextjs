@@ -1,4 +1,4 @@
-import { LastestStories } from '@/app/(home)/components/latest-stories'
+// import { LastestStories } from '@/app/(home)/components/latest-stories'
 import React from 'react'
 
 const Home = () => {
