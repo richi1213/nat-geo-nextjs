@@ -76,7 +76,7 @@ export const ArticleCard = ({
       )}
       {...props}
     >
-      <Link to={`/${category.slug}/${DEFAULT_LAYOUT_PATHS.ARTICLE}/${slug}`}>
+      <Link href={`/${category.slug}/${DEFAULT_LAYOUT_PATHS.ARTICLE}/${slug}`}>
         <div className='relative aspect-[3/2] overflow-hidden'>
           <Image
             src={cover_image}

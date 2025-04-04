@@ -5,7 +5,6 @@ import {
   SheetContent,
   SheetTrigger,
 } from '@/components/ui'
-// import { DialogTitle } from '@radix-ui/react-dialog'
 import { useTranslation } from 'react-i18next'
 import * as VisuallyHidden from '@radix-ui/react-visually-hidden'
 import { type PropsWithChildren } from 'react'
