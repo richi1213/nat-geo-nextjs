@@ -1,5 +1,9 @@
-export const ArticlesGrid: React.FC = () => {
+import { fetchRandomArticles } from '@/supabase/api/articles/article-services'
+
+export const ArticlesGrid: React.FC = async () => {
   // const { data, isLoading } = useRandomArticles(undefined, 3)
+
+  const articles = await fetchRandomArticles(category, limit)
 
   // if (isLoading) return <Loading />
 
