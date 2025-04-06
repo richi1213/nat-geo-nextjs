@@ -146,8 +146,8 @@ export const fetchMayLikeArticles = async ({
 }
 
 export const fetchRandomArticles = async (
-  categoryNameEn?: ArticleCategory,
   limit: number = 9,
+  categoryNameEn?: ArticleCategory,
 ): Promise<ShowCardArticle[]> => {
   try {
     let query = supabase

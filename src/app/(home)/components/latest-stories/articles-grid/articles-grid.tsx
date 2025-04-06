@@ -1,24 +1,21 @@
+import { ArticleCard } from '@/components/ui'
 import { fetchRandomArticles } from '@/supabase/api/articles/article-services'
 
 export const ArticlesGrid: React.FC = async () => {
-  // const { data, isLoading } = useRandomArticles(undefined, 3)
+  const articles = await fetchRandomArticles(3)
 
-  const articles = await fetchRandomArticles(category, limit)
-
-  // if (isLoading) return <Loading />
-
-  // if (!data) return <div>No data</div>
+  console.log(articles)
 
   return (
     <div className='order-1 lg:order-2 lg:col-span-8'>
-      {/* <div className='space-y-6'>
-        <ArticleCard article={data[0]} variant='hero' />
+      <div className='space-y-6'>
+        <ArticleCard article={articles[0]} variant='hero' />
         <div className='grid gap-4 sm:grid-cols-2'>
-          {data.slice(1).map((article) => (
+          {articles.slice(1).map((article) => (
             <ArticleCard key={article.id} article={article} />
           ))}
         </div>
-      </div> */}
+      </div>
     </div>
   )
 }
