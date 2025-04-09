@@ -145,6 +145,7 @@ export const fetchMayLikeArticles = async ({
   }
 }
 
+// dal function
 export const fetchRandomArticles = async (
   limit: number = 9,
   categoryNameEn?: ArticleCategory,

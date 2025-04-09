@@ -1,5 +1,3 @@
-import { GeneralHeading, ArticlesGrid, TodaysPicks } from '@/pages';
-
 export const LastestStories: React.FC = () => {
   return (
     <section className='flex justify-center bg-background px-4 py-8 text-foreground'>
@@ -11,5 +9,5 @@ export const LastestStories: React.FC = () => {
         </div>
       </div>
     </section>
-  );
-};
+  )
+}
