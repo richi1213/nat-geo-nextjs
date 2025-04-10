@@ -34,7 +34,6 @@ const SignIn = () => {
           toast.success(t('successfully_logged_in', { ns: 'notifications' }))
           router.push(DEFAULT_LAYOUT_PATHS.HOME)
           localStorage.removeItem('authEmail')
-          console.log(result)
         } else {
           toast.error(result.error?.message)
         }
