@@ -7,7 +7,7 @@ export const GeneralHeading: React.FC = () => {
   const { t } = useTranslation('home')
   return (
     <div className='text-center'>
-      <h2 className='md:7xl text-5xl font-bold uppercase'>
+      <h2 className='md:text-7xl text-5xl font-bold uppercase'>
         {t('latest_stories')}
       </h2>
       <p className='my-4 text-lg'>
