@@ -1,17 +1,10 @@
-import { ShowCard } from '@/components/ui'
-import { StackedCarousel } from '@/components/ui/nat-geo/carousels/stacked-carousel'
-import { useShowImageLinks } from '@/hooks/react-query/queries/storage/use-show-images-from-folder'
+import { ClientShows } from '@/app/(home)/components/tv/shows/client-shows'
+import { fetchFilesFromSupabase } from '@/supabase/api/storage'
 
-export const Shows: React.FC = () => {
-  const { data } = useShowImageLinks('shows-2')
+export const Shows: React.FC = async () => {
+  const data = await fetchFilesFromSupabase('shows-2')
 
-  if (!data) <div>not data found</div>
+  if (!data) return <div>not data found</div>
 
-  return (
-    <div>
-      <StackedCarousel>
-        {data?.map((show) => <ShowCard key={show} imageUrl={show} />)}
-      </StackedCarousel>
-    </div>
-  )
+  return <ClientShows data={data} />
 }

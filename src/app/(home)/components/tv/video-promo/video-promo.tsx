@@ -1,17 +1,19 @@
-import { Play, Pause } from 'lucide-react';
-import { Button, UnderlinedButton } from '@/components';
-import type { VideoPromoProps } from './types';
-import { useVideoPlayer } from '@/hooks';
-import { useTranslation } from 'react-i18next';
+'use client'
+
+import { Play, Pause } from 'lucide-react'
+import { Button, UnderlinedButton } from '@/components/ui'
+import type { VideoPromoProps } from './types'
+import { useVideoPlayer } from '@/hooks/use-video-player'
+import { useTranslation } from 'react-i18next'
 
 export const VideoPromo: React.FC<VideoPromoProps> = ({
   title,
   description,
   videoUrl,
 }) => {
-  const { t } = useTranslation('home');
+  const { t } = useTranslation('home')
 
-  const { isPlaying, videoRef, togglePlay } = useVideoPlayer();
+  const { isPlaying, videoRef, togglePlay } = useVideoPlayer()
 
   return (
     <div className='relative h-[948px] w-full'>
@@ -47,7 +49,7 @@ export const VideoPromo: React.FC<VideoPromoProps> = ({
         </p>
         <UnderlinedButton
           size='sm'
-          className='mt-4 bg-transparent bg-[0_120%] font-semibold uppercase tracking-[0.2rem] text-foreground hover:text-primary-foreground'
+          className='mt-4 bg-[0_120%] font-semibold uppercase tracking-[0.2rem] text-foreground hover:text-primary-foreground'
         >
           <a
             href='https://www.disneyplus.com/welcome/'
@@ -60,5 +62,5 @@ export const VideoPromo: React.FC<VideoPromoProps> = ({
         </UnderlinedButton>
       </div>
     </div>
-  );
-};
+  )
+}

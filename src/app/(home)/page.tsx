@@ -1,8 +1,12 @@
-import { LastestStories } from '@/app/(home)/components/latest-stories'
-import React from 'react'
+import { Tv, LastestStories } from './components'
 
 const Home = () => {
-  return <div>{<LastestStories />}</div>
+  return (
+    <div>
+      <LastestStories />
+      <Tv />
+    </div>
+  )
 }
 
 export default Home

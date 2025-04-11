@@ -1,3 +1,5 @@
+'use client'
+
 import { HeadingLine } from '@/components/ui'
 import { useTranslation } from 'react-i18next'
 

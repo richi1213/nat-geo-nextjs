@@ -1,1 +1,1 @@
-export * from './shows';
+export * from './shows'
