@@ -5,6 +5,7 @@ import { VideoPromo, NatGeoTvHeading, Shows } from '.'
 
 export const Tv: React.FC = () => {
   const { t } = useTranslation('home')
+
   return (
     <section className='flex flex-col justify-center bg-background py-8 text-foreground'>
       <VideoPromo

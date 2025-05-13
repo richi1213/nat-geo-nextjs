@@ -1,6 +1,6 @@
-import { createClient } from '@/utils/supabase/server'
+import { createClient } from '@/utils/supabase/client'
 
-const supabase = await createClient()
+const supabase = createClient()
 
 const ARTICLE_BUCKET_NAME = 'article-assets'
 export const IMAGES_FOLDER_NAME = 'images' as const

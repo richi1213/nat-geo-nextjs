@@ -1,4 +1,5 @@
-import { ClientShows } from '@/app/(home)/components/tv/shows/client-shows'
+import { ShowCard } from '@/components/ui'
+import { StackedCarousel } from '@/components/ui/nat-geo/carousels/stacked-carousel'
 import { fetchFilesFromSupabase } from '@/supabase/api/storage'
 
 export const Shows: React.FC = async () => {
@@ -6,5 +7,11 @@ export const Shows: React.FC = async () => {
 
   if (!data) return <div>not data found</div>
 
-  return <ClientShows data={data} />
+  return (
+    <div>
+      <StackedCarousel>
+        {data?.map((show) => <ShowCard key={show} imageUrl={show} />)}
+      </StackedCarousel>
+    </div>
+  )
 }
