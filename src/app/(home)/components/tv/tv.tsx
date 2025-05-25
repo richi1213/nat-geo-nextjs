@@ -1,6 +1,6 @@
 import { VideoPromoWrapper, NatGeoTvHeading, Shows, DiscoverMore } from '.'
 
-export const Tv: React.FC = async () => {
+export const Tv: React.FC = () => {
   return (
     <section className='flex flex-col justify-center bg-background py-8 text-foreground'>
       <VideoPromoWrapper />

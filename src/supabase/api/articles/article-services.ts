@@ -1,4 +1,5 @@
 import { getCategoryIdByName } from '@/supabase/api/categories/category-services'
+import { type Database } from '@/supabase/supabase.types'
 import type {
   ArticleCategory,
   ShowCardArticle,
@@ -7,7 +8,7 @@ import type {
 } from '@/supabase/types'
 import { createClient } from '@/utils/supabase/server'
 
-const supabase = await createClient()
+const supabase = await createClient<Database>()
 
 export const fetchRecentArticlesByCategory = async (
   categoryNameEn: ArticleCategory,
@@ -181,8 +182,7 @@ export const fetchRandomArticles = async (
     }
 
     const shuffledArticles = data.sort(() => Math.random() - 0.5)
-
-    return shuffledArticles as ShowCardArticle[]
+    return shuffledArticles
   } catch (err) {
     console.error('Error during random articles fetching:', err)
     throw err
