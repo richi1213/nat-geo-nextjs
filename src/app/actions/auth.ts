@@ -33,9 +33,6 @@ export const checkIfUserExists = async (
       .single()
 
     if (error) {
-      if (error.code === 'PGRST116') {
-        return { data: { user: null, session: null }, error: null }
-      }
       return { data: { user: null, session: null }, error: null }
     }
 

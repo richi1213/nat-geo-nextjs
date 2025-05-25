@@ -1,1 +1,1 @@
-export * from './video-promo';
+export * from './video-promo-wrapper'

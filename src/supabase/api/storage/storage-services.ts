@@ -62,5 +62,5 @@ export const fetchFilesFromSupabase = async (
       return publicUrlData?.publicUrl
     })
 
-  return publicUrls.filter(Boolean) as string[]
+  return publicUrls.filter(Boolean)
 }
