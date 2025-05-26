@@ -5,7 +5,7 @@ import {
   SheetContent,
   SheetTrigger,
 } from '@/components/ui'
-import { useTranslation } from 'react-i18next'
+import { useTranslations } from 'next-intl'
 import * as VisuallyHidden from '@radix-ui/react-visually-hidden'
 import { type PropsWithChildren } from 'react'
 import Link from 'next/link'
@@ -14,7 +14,7 @@ import { ArticleCategories } from '@/app/enums'
 import { DialogTitle } from '@radix-ui/react-dialog'
 
 export const MenuSheet: React.FC<PropsWithChildren> = ({ children }) => {
-  const { t } = useTranslation('header')
+  const t = useTranslations('header')
 
   return (
     <Sheet>

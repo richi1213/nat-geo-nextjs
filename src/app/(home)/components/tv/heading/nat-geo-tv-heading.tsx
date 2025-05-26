@@ -1,10 +1,10 @@
 'use client'
 
 import { HeadingLine } from '@/components/ui'
-import { useTranslation } from 'react-i18next'
+import { useTranslations } from 'next-intl'
 
 export const NatGeoTvHeading: React.FC = () => {
-  const { t } = useTranslation('home')
+  const t = useTranslations('home')
   return (
     <div className='my-36 text-center text-5xl font-bold'>
       <h2 className='uppercase'>{t('nat_geo_tv')}</h2>

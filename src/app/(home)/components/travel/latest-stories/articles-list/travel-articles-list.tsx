@@ -1,16 +1,14 @@
-import { Loading, MiniArticleCard, UnderlinedButton } from '@/components';
-import { useRandomArticles } from '@/hooks';
-import { ArticleCategories } from '@/supabase';
-import { useTranslation } from 'react-i18next';
+import { ArticleCategories } from '@/app/enums'
+import { MiniArticleCard, UnderlinedButton } from '@/components/ui'
+import { fetchRandomArticles } from '@/supabase/api/articles/article-services'
+import { useTranslations } from 'next-intl'
 
-export const TravelArticlesList: React.FC = () => {
-  const { t } = useTranslation('common');
+export const TravelArticlesList: React.FC = async () => {
+  const t = useTranslations('common')
 
-  const { data, isLoading } = useRandomArticles('travel', 6);
+  const data = await fetchRandomArticles(6, 'travel')
 
-  if (isLoading) return <Loading />;
-
-  if (!data) return <div>No data</div>;
+  if (!data) return <div>No data</div>
 
   return (
     <div className='space-y-4'>
@@ -29,5 +27,5 @@ export const TravelArticlesList: React.FC = () => {
         </UnderlinedButton>
       </div>
     </div>
-  );
-};
+  )
+}

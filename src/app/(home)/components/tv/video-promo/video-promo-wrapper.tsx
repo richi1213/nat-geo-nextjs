@@ -1,10 +1,10 @@
 'use client'
 
-import { useTranslation } from 'react-i18next'
+import { useTranslations } from 'next-intl'
 import { VideoPromo } from './video-promo'
 
 export const VideoPromoWrapper = () => {
-  const { t } = useTranslation('home')
+  const t = useTranslations('home')
   return (
     <VideoPromo
       title={t('oceanxplorers')}

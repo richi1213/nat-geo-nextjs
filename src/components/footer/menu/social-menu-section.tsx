@@ -2,10 +2,10 @@
 
 import { socialLinks } from '@/components/footer/utils/links'
 import { Button } from '@/components/ui/button'
-import { useTranslation } from 'react-i18next'
+import { useTranslations } from 'next-intl'
 
 export const SocialMenuSection: React.FC = () => {
-  const { t } = useTranslation('footer')
+  const t = useTranslations('footer')
   return (
     <div className='space-y-3'>
       <h4 className='text-sm font-medium uppercase tracking-widest'>

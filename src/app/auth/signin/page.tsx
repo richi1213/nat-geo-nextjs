@@ -14,11 +14,11 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useActionState, useState, useTransition } from 'react'
 import { useForm } from 'react-hook-form'
-import { useTranslation } from 'react-i18next'
+import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
 
 const SignIn = () => {
-  const { t } = useTranslation('header')
+  const t = useTranslations('header')
   const router = useRouter()
   const [showPassword, setShowPassword] = useState(false)
   const [isPending, startTransition] = useTransition()

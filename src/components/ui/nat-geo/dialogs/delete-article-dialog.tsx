@@ -10,13 +10,13 @@
 // } from '@/components'
 // import type { DeleteArticleDialogProps } from './types'
 // import { useDeleteArticle } from '@/hooks'
-// import { useTranslation } from 'react-i18next'
+// import { useTranslations } from 'next-intl'
 
 // export const DeleteArticleDialog: React.FC<DeleteArticleDialogProps> = ({
 //   articleId,
 //   onClose,
 // }) => {
-//   const { t } = useTranslation('notifications')
+//   const t = useTranslations('notifications')
 
 //   const { mutate: deleteArticle, isPending } = useDeleteArticle()
 

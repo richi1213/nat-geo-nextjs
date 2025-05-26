@@ -6,7 +6,7 @@ import { Button, Input } from '@/components/ui'
 import { AuthError, type AuthResponse } from '@supabase/supabase-js'
 import { useRouter } from 'next/navigation'
 import { useActionState, useTransition } from 'react'
-import { useTranslation } from 'react-i18next'
+import { useTranslations } from 'next-intl'
 import { useForm } from 'react-hook-form'
 import { initialState } from '@/lib/utils'
 import { useAtom } from 'jotai'
@@ -15,7 +15,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { type EmailSchema, getEmailSchema } from '@/lib/schemas/auth-schemas'
 
 const AuthPage = () => {
-  const { t } = useTranslation('header')
+  const t = useTranslations('header')
   const router = useRouter()
   const [email, setEmail] = useAtom(emailAtom)
   const [isPending, startTransition] = useTransition()

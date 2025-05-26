@@ -1,8 +1,9 @@
 import './globals.css'
+import { NextIntlClientProvider } from 'next-intl'
+import { getLocale } from 'next-intl/server'
 import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
 import { Toaster } from '@/components/ui'
-import { I18nProvider } from '@/i18n/i18n-provider'
 import { ThemeProvider } from '@/components/theme/theme-provider'
 import localFont from 'next/font/local'
 
@@ -41,20 +42,21 @@ const natGeoRegular2 = localFont({
   display: 'swap',
 })
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const locale = await getLocale()
   return (
     <html
-      lang='en'
+      lang={locale}
       suppressHydrationWarning
       className={`${natGeoFont.variable} ${natGeoRegular2.variable}`}
     >
       <body>
         <ThemeProvider>
-          <I18nProvider>
+          <NextIntlClientProvider>
             <header>
               <Navbar />
             </header>
@@ -63,7 +65,7 @@ export default function RootLayout({
             </main>
             <Toaster />
             <Footer />
-          </I18nProvider>
+          </NextIntlClientProvider>
         </ThemeProvider>
       </body>
     </html>

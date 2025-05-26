@@ -3,7 +3,7 @@
 import { Button, Input } from '@/components/ui'
 import { EyeIcon, EyeOffIcon } from 'lucide-react'
 import { useForm } from 'react-hook-form'
-import { useTranslation } from 'react-i18next'
+import { useTranslations } from 'next-intl'
 import { useActionState, useState } from 'react'
 import { initialState } from '@/lib/utils'
 import Form from 'next/form'
@@ -17,7 +17,7 @@ import { emailAtom } from '@/atoms/email-atom'
 import Link from 'next/link'
 
 const SignUp = () => {
-  const { t } = useTranslation(['header', 'notifications'])
+  const t = useTranslations(['header', 'notifications'])
 
   const email = useAtomValue(emailAtom)
 

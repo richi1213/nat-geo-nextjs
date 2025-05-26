@@ -1,9 +1,8 @@
 import { ArticleCard } from '@/components/ui'
-
 import { fetchRandomArticles } from '@/supabase/api/articles/article-services'
 
 export const ExpeditionGrid: React.FC = async () => {
-  const data = fetchRandomArticles(3, 'travel')
+  const data = await fetchRandomArticles(3, 'travel')
 
   if (!data) return <div>No data</div>
   return (
