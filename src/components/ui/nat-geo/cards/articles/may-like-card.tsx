@@ -4,10 +4,10 @@ import { cn } from '@/lib/utils'
 import { Card, CardContent } from '@/components/ui/card'
 import Link from 'next/link'
 import type { ArticleCardProps } from './types'
-import { useTranslations } from 'next-intl'
 import { getLocalizedString } from '@/utils'
 import { DEFAULT_LAYOUT_PATHS } from '@/app/enums'
 import Image from 'next/image'
+import { useLocale } from 'next-intl'
 
 export function MayLikeCard({
   variant = 'standard',
@@ -15,15 +15,10 @@ export function MayLikeCard({
   className,
   ...props
 }: ArticleCardProps) {
-  const { i18n } = useTranslation()
-  const currentLanguage = i18n.language
+  const locale = useLocale()
   const { title_en, title_ka, cover_image, category, slug } = article
-  const title = getLocalizedString(
-    { title_en, title_ka },
-    'title',
-    currentLanguage,
-  )
-  const categoryName = getLocalizedString(category, 'name', currentLanguage)
+  const title = getLocalizedString({ title_en, title_ka }, 'title', locale)
+  const categoryName = getLocalizedString(category, 'name', locale)
 
   if (variant === 'hero') {
     return (

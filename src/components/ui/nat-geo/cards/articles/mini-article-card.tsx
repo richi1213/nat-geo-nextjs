@@ -2,7 +2,7 @@
 
 import { Card, CardContent } from '@/components/ui'
 import type { ArticleCardProps } from './types'
-import { useTranslations } from 'next-intl'
+import { useLocale } from 'next-intl'
 import { getLocalizedString } from '@/utils'
 import Link from 'next/link'
 import { DEFAULT_LAYOUT_PATHS } from '@/app/enums'
@@ -16,14 +16,9 @@ export const MiniArticleCard: React.FC<ArticleCardProps> = ({
   ...props
 }) => {
   const { title_en, title_ka, cover_image, slug, category } = article
-  const { i18n } = useTranslation()
-  const currentLanguage = i18n.language
-  const title = getLocalizedString(
-    { title_en, title_ka },
-    'title',
-    currentLanguage,
-  )
-  const categoryName = getLocalizedString(category, 'name', currentLanguage)
+  const locale = useLocale()
+  const title = getLocalizedString({ title_en, title_ka }, 'title', locale)
+  const categoryName = getLocalizedString(category, 'name', locale)
 
   return (
     <Card

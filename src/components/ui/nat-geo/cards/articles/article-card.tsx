@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils'
 import { Card, CardContent, CardFooter } from '@/components/ui'
 import { useRef } from 'react'
 import type { ArticleCardProps } from './types'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { getLocalizedString } from '@/utils'
 import { DEFAULT_LAYOUT_PATHS } from '@/app/enums'
 import Link from 'next/link'
@@ -17,18 +17,14 @@ export const ArticleCard = ({
   className,
   ...props
 }: ArticleCardProps) => {
-  const { i18n, t } = useTranslation('common')
-  const currentLanguage = i18n.language
+  const t = useTranslations('common')
+  const locale = useLocale()
   const ref = useRef<HTMLDivElement>(null)
 
   const { title_en, title_ka, cover_image, category, slug } = article
 
-  const title = getLocalizedString(
-    { title_en, title_ka },
-    'title',
-    currentLanguage,
-  )
-  const categoryName = getLocalizedString(category, 'name', currentLanguage)
+  const title = getLocalizedString({ title_en, title_ka }, 'title', locale)
+  const categoryName = getLocalizedString(category, 'name', locale)
 
   if (variant === 'hero') {
     return (
