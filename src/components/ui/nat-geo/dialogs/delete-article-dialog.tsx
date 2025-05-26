@@ -10,7 +10,7 @@
 // } from '@/components'
 // import type { DeleteArticleDialogProps } from './types'
 // import { useDeleteArticle } from '@/hooks'
-// import { useTranslation } from 'react-i18next'
+// import { useTranslation } from 'next-i18next'
 
 // export const DeleteArticleDialog: React.FC<DeleteArticleDialogProps> = ({
 //   articleId,

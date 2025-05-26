@@ -12,7 +12,7 @@ import {
   MenuButton,
   UnderlinedButton,
 } from '@/components/ui/nat-geo'
-import { useTranslation } from 'react-i18next'
+import { useTranslation } from 'next-i18next'
 import { DEFAULT_LAYOUT_PATHS } from '@/app/enums'
 import { LanguagePicker } from '@/components/navbar/components/language-picker'
 import { ThemeToggler } from '@/components/navbar/components/theme-toggler'

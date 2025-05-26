@@ -1,7 +1,7 @@
 'use client'
 
 import { HeadingLine } from '@/components/ui'
-import { useTranslation } from 'react-i18next'
+import { useTranslation } from 'next-i18next'
 
 export const NatGeoTvHeading: React.FC = () => {
   const { t } = useTranslation('home')

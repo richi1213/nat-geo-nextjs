@@ -5,7 +5,7 @@ import {
   SheetContent,
   SheetTrigger,
 } from '@/components/ui'
-import { useTranslation } from 'react-i18next'
+import { useTranslation } from 'next-i18next'
 import * as VisuallyHidden from '@radix-ui/react-visually-hidden'
 import { type PropsWithChildren } from 'react'
 import Link from 'next/link'

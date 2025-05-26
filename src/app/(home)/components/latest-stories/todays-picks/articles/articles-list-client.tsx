@@ -2,7 +2,7 @@
 
 import { MiniArticleCard, UnderlinedButton } from '@/components/ui'
 import { type ShowCardArticle } from '@/supabase/types'
-import { useTranslation } from 'react-i18next'
+import { useTranslation } from 'next-i18next'
 
 export const ArticlesListClient: React.FC<{ articles: ShowCardArticle[] }> = ({
   articles,

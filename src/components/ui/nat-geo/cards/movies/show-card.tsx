@@ -2,7 +2,7 @@
 
 import { Card, CardContent, LinkButton } from '@/components/ui'
 import type { ShowCardProps } from './types'
-import { useTranslation } from 'react-i18next'
+import { useTranslation } from 'next-i18next'
 import Image from 'next/image'
 
 export const ShowCard: React.FC<ShowCardProps> = ({ imageUrl }) => {

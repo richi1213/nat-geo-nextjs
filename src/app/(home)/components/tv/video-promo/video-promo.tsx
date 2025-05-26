@@ -4,7 +4,7 @@ import { Play, Pause } from 'lucide-react'
 import { Button, UnderlinedButton } from '@/components/ui'
 import type { VideoPromoProps } from './types'
 import { useVideoPlayer } from '@/hooks/use-video-player'
-import { useTranslation } from 'react-i18next'
+import { useTranslation } from 'next-i18next'
 
 export const VideoPromo: React.FC<VideoPromoProps> = ({
   title,

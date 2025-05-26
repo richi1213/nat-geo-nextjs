@@ -13,7 +13,7 @@
 // import { MoreHorizontal, ScanText } from 'lucide-react'
 // import { cn } from '@/lib/utils'
 // import type { ShowCardArticle } from '@/supabase'
-// import { useTranslation } from 'react-i18next'
+// import { useTranslation } from 'next-i18next'
 // import { getLocalizedString } from '@/utils'
 // import { DEFAULT_LAYOUT_PATHS } from '@/app/enums'
 

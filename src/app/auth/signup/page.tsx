@@ -3,7 +3,7 @@
 import { Button, Input } from '@/components/ui'
 import { EyeIcon, EyeOffIcon } from 'lucide-react'
 import { useForm } from 'react-hook-form'
-import { useTranslation } from 'react-i18next'
+import { useTranslation } from 'next-i18next'
 import { useActionState, useState } from 'react'
 import { initialState } from '@/lib/utils'
 import Form from 'next/form'
