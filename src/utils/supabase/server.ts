@@ -1,13 +1,11 @@
 import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
-import type { Database } from '@/supabase/supabase.types'
-import { SupabaseClient } from '@supabase/supabase-js'
+import { type Database } from '@/supabase/supabase.types'
 
-// Make the function generic
-export async function createClient<T = Database>(): Promise<SupabaseClient<T>> {
-  const cookieStore = cookies()
+export async function createClient() {
+  const cookieStore = await cookies()
 
-  return createServerClient<T>(
+  return createServerClient<Database>(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     {
@@ -21,7 +19,9 @@ export async function createClient<T = Database>(): Promise<SupabaseClient<T>> {
               cookieStore.set(name, value, options),
             )
           } catch {
-            // Server Component warning can be safely ignored
+            // The setAll method was called from a Server Component.
+            // This can be ignored if you have middleware refreshing
+            // user sessions.
           }
         },
       },

@@ -1,5 +1,4 @@
 import { getCategoryIdByName } from '@/supabase/api/categories/category-services'
-import { type Database } from '@/supabase/supabase.types'
 import type {
   ArticleCategory,
   ShowCardArticle,
@@ -8,7 +7,7 @@ import type {
 } from '@/supabase/types'
 import { createClient } from '@/utils/supabase/server'
 
-const supabase = await createClient<Database>()
+const supabase = await createClient()
 
 export const fetchRecentArticlesByCategory = async (
   categoryNameEn: ArticleCategory,
