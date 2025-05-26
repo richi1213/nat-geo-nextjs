@@ -1,7 +1,7 @@
 'use client'
 
 import { UnderlinedButton, HeadingLine } from '@/components/ui'
-import { useTranslation } from 'react-i18next'
+import { useTranslation } from 'next-i18next'
 
 export const GeneralHeading: React.FC = () => {
   const { t } = useTranslation('home')
