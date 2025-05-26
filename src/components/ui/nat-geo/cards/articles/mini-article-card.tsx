@@ -2,7 +2,7 @@
 
 import { Card, CardContent } from '@/components/ui'
 import type { ArticleCardProps } from './types'
-import { useTranslation } from 'next-i18next'
+import { useTranslations } from 'next-intl'
 import { getLocalizedString } from '@/utils'
 import Link from 'next/link'
 import { DEFAULT_LAYOUT_PATHS } from '@/app/enums'

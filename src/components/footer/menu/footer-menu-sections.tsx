@@ -1,13 +1,13 @@
 'use client'
 
 import { FooterMenuSectionProps } from '@/components/footer/types'
-import { useTranslation } from 'next-i18next'
+import { useTranslations } from 'next-intl'
 
 export const FooterMenuSection: React.FC<FooterMenuSectionProps> = ({
   title,
   links,
 }) => {
-  const { t } = useTranslation('footer')
+  const t = useTranslations('footer')
 
   return (
     <div className='space-y-3'>

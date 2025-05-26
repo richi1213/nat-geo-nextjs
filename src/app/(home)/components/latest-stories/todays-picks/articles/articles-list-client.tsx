@@ -2,12 +2,12 @@
 
 import { MiniArticleCard, UnderlinedButton } from '@/components/ui'
 import { type ShowCardArticle } from '@/supabase/types'
-import { useTranslation } from 'next-i18next'
+import { useTranslations } from 'next-intl'
 
 export const ArticlesListClient: React.FC<{ articles: ShowCardArticle[] }> = ({
   articles,
 }) => {
-  const { t } = useTranslation('common')
+  const t = useTranslations('common')
 
   return (
     <div className='space-y-4'>

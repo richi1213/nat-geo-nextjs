@@ -3,13 +3,13 @@
 import { Input } from '@/components/ui'
 import { Search } from 'lucide-react'
 import type { SearchbarProps } from './types'
-import { useTranslation } from 'next-i18next'
+import { useTranslations } from 'next-intl'
 
 export const Searchbar: React.FC<SearchbarProps> = ({
   keyword,
   onKeywordChange,
 }) => {
-  const { t } = useTranslation('common')
+  const t = useTranslations('common')
   return (
     <div className='relative'>
       <Search className='absolute left-3 top-1/2 size-6 -translate-y-1/2 text-primary-foreground' />

@@ -8,10 +8,10 @@ import {
 } from '@/components/footer/utils/links'
 import { Separator } from '@/components/ui/separator'
 
-import { useTranslation } from 'next-i18next'
+import { useTranslations } from 'next-intl'
 
 export const FooterMenu: React.FC = () => {
-  const { t } = useTranslation('footer')
+  const t = useTranslations('footer')
   return (
     <div className='col-span-full row-start-2 row-end-11 md:col-span-full md:row-start-1 md:row-end-11'>
       <div className='grid grid-cols-2 gap-y-8 p-6 md:grid-cols-4'>

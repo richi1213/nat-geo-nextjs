@@ -1,10 +1,10 @@
 'use client'
 
 import { UnderlinedButton, HeadingLine } from '@/components/ui'
-import { useTranslation } from 'next-i18next'
+import { useTranslations } from 'next-intl'
 
 export const GeneralHeading: React.FC = () => {
-  const { t } = useTranslation('home')
+  const t = useTranslations('home')
   return (
     <div className='text-center'>
       <h2 className='md:text-7xl text-5xl font-bold uppercase'>

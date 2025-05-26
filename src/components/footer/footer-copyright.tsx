@@ -1,10 +1,10 @@
 'use client'
 
 import { Separator } from '@/components/ui/separator'
-import { useTranslation } from 'next-i18next'
+import { useTranslations } from 'next-intl'
 
 export const FooterCopyright: React.FC = () => {
-  const { t } = useTranslation('footer')
+  const t = useTranslations('footer')
   return (
     <div className='col-span-full row-start-12 row-end-12 p-4 text-chart-3 md:col-start-4 md:col-end-12 md:row-start-11 md:row-end-12'>
       <div className='flex flex-col gap-5 text-xs lg:flex-row'>

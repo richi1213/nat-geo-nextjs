@@ -1,10 +1,10 @@
 import { ArticleCategories } from '@/app/enums'
 import { MiniArticleCard, UnderlinedButton } from '@/components/ui'
 import { fetchRandomArticles } from '@/supabase/api/articles/article-services'
-import { useTranslation } from 'next-i18next'
+import { useTranslations } from 'next-intl'
 
 export const TravelArticlesList: React.FC = async () => {
-  const { t } = useTranslation('common')
+  const t = useTranslations('common')
 
   const data = await fetchRandomArticles(6, 'travel')
 

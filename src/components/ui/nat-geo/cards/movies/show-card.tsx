@@ -2,11 +2,11 @@
 
 import { Card, CardContent, LinkButton } from '@/components/ui'
 import type { ShowCardProps } from './types'
-import { useTranslation } from 'next-i18next'
+import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 
 export const ShowCard: React.FC<ShowCardProps> = ({ imageUrl }) => {
-  const { t } = useTranslation('home')
+  const t = useTranslations('home')
   return (
     <Card className='rounded-none border-none'>
       <CardContent className='relative text-center'>

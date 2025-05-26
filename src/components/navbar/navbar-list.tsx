@@ -12,7 +12,7 @@ import {
   MenuButton,
   UnderlinedButton,
 } from '@/components/ui/nat-geo'
-import { useTranslation } from 'next-i18next'
+import { useTranslations } from 'next-intl'
 import { DEFAULT_LAYOUT_PATHS } from '@/app/enums'
 import { LanguagePicker } from '@/components/navbar/components/language-picker'
 import { ThemeToggler } from '@/components/navbar/components/theme-toggler'
@@ -20,7 +20,7 @@ import { MenuSheet } from '@/components/navbar/components/menu-sheet'
 
 export const NavbarList: React.FC = () => {
   const { firstName } = useGetMe()
-  const { t } = useTranslation('header')
+  const t = useTranslations('header')
 
   return (
     <ul className='flex h-full items-center gap-5 text-primary-foreground'>
