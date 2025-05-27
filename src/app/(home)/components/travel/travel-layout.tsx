@@ -1,4 +1,4 @@
-import type { TravelLayoutProps } from './types';
+import type { TravelLayoutProps } from './types'
 
 export const TravelLayout: React.FC<TravelLayoutProps> = ({
   children,
@@ -17,5 +17,5 @@ export const TravelLayout: React.FC<TravelLayoutProps> = ({
         {children}
       </div>
     </section>
-  );
-};
+  )
+}
