@@ -15,8 +15,9 @@ export const HeadingLine = ({
       orientation={orientation}
       className={cn(
         'bg-primary',
-        orientation === 'horizontal' && 'mx-auto mt-2 w-10 h-1',
-        orientation === 'vertical' && 'my-auto h-10 w-1',
+        // Use data attribute selectors to match specificity and override
+        'data-[orientation=horizontal]:mx-auto data-[orientation=horizontal]:mt-2 data-[orientation=horizontal]:!w-10 data-[orientation=horizontal]:!h-1',
+        'data-[orientation=vertical]:my-auto data-[orientation=vertical]:!h-10 data-[orientation=vertical]:!w-1',
         className,
       )}
       {...props}
