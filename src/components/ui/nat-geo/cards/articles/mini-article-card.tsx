@@ -23,7 +23,7 @@ export const MiniArticleCard: React.FC<ArticleCardProps> = ({
   return (
     <Card
       className={cn(
-        'group relative overflow-hidden rounded-none border-none bg-transparent shadow-none transition-colors',
+        'group relative overflow-hidden rounded-none border-none bg-transparent shadow-sm transition-colors py-0',
         className,
       )}
       {...props}

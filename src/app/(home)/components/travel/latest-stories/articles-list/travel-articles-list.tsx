@@ -9,7 +9,6 @@ export const TravelArticlesList: React.FC = async () => {
   const data = await fetchRandomArticles(6, 'travel')
 
   if (!data) return <div>No data</div>
-
   return (
     <div className='space-y-4'>
       <div className='grid sm:grid-cols-2 lg:grid-cols-1'>

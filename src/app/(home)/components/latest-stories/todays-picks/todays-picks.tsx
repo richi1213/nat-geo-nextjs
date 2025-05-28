@@ -1,10 +1,10 @@
-import { ArticlesList } from '@/app/(home)/components/latest-stories/todays-picks/articles'
-import { Heading } from './heading'
+import { Heading, ArticlesList } from '.'
 
 export const TodaysPicks: React.FC = () => {
   return (
     <div className='order-2 lg:order-1 lg:col-span-4'>
       <Heading />
+
       <ArticlesList />
     </div>
   )

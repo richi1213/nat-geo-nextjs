@@ -6,7 +6,6 @@ export const Shows: React.FC = async () => {
   const data = await fetchFilesFromSupabase('shows-2')
 
   if (!data) return <div>no data found</div>
-
   return (
     <div>
       <StackedCarousel>

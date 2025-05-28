@@ -1,4 +1,6 @@
+import { Suspense } from 'react'
 import { ExpeditionGrid, Heading, LatestStories, TravelLayout } from '.'
+import { Loading } from '@/components/ui'
 
 export const Travel: React.FC = async () => {
   return (
@@ -6,8 +8,13 @@ export const Travel: React.FC = async () => {
       <div className='mx-auto max-w-5xl px-4'>
         <Heading />
         <div className='mt-6 grid gap-4 lg:grid-cols-12'>
-          <ExpeditionGrid />
-          <LatestStories />
+          <Suspense fallback={<Loading />}>
+            <ExpeditionGrid />
+          </Suspense>
+
+          <Suspense fallback={<Loading />}>
+            <LatestStories />
+          </Suspense>
         </div>
       </div>
     </TravelLayout>

@@ -1,10 +1,8 @@
-'use client'
-
 import { HeadingLine } from '@/components/ui'
-import { useTranslations } from 'next-intl'
+import { getTranslations } from 'next-intl/server'
 
-export const Heading: React.FC = () => {
-  const t = useTranslations('home')
+export const Heading: React.FC = async () => {
+  const t = await getTranslations('home')
   return (
     <div className='flex items-center gap-4'>
       <HeadingLine orientation='vertical' />
