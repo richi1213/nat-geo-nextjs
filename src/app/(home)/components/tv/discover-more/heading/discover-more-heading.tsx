@@ -1,10 +1,8 @@
-'use client'
-
-import { useTranslations } from 'next-intl'
 import { UnderlinedButton } from '@/components/ui'
+import { getTranslations } from 'next-intl/server'
 
-export const DiscoverMoreHeading = () => {
-  const t = useTranslations('home')
+export const DiscoverMoreHeading = async () => {
+  const t = await getTranslations('home')
 
   return (
     <div className='mb-6 flex flex-col items-center justify-between gap-3 sm:mb-5 sm:flex-row'>

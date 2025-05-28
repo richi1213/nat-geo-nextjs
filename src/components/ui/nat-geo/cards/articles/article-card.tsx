@@ -78,8 +78,7 @@ export const ArticleCard = ({
             src={cover_image}
             alt={title || title_en}
             className='h-full w-full object-cover transition-transform duration-300 group-hover:scale-105'
-            width={344}
-            height={225}
+            fill
           />
         </div>
         <CardContent className='flex flex-col justify-between px-6 pt-9'>

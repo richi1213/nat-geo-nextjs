@@ -5,8 +5,7 @@ import { fetchFilesFromSupabase } from '@/supabase/api/storage'
 export const DiscoverMore: React.FC = async () => {
   const data = await fetchFilesFromSupabase('shows-1')
 
-  if (!data) <div>not data found</div>
-
+  if (!data) return <div>No data</div>
   return (
     <section className='mx-auto w-full max-w-5xl space-y-16 px-0'>
       <DiscoverMoreHeading />
