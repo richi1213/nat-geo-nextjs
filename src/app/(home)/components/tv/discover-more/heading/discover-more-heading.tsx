@@ -5,7 +5,7 @@ export const DiscoverMoreHeading = async () => {
   const t = await getTranslations('home')
 
   return (
-    <div className='mb-6 flex flex-col items-center justify-between gap-3 sm:mb-5 sm:flex-row'>
+    <div className='mb-6 flex flex-col items-center justify-between gap-3 sm:mb-5 sm:flex-row sm:px-6'>
       <div className='font-bold uppercase tracking-[0.2rem]'>
         {t('discover_more_disney')}
       </div>
