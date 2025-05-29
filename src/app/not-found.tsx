@@ -2,7 +2,7 @@ import { DEFAULT_LAYOUT_PATHS } from '@/app/enums'
 import { UnderlinedButton } from '@/components/ui'
 import { getTranslations } from 'next-intl/server'
 
-export const NotFound: React.FC = async () => {
+const NotFound: React.FC = async () => {
   const t = await getTranslations('notFound')
 
   return (
@@ -20,3 +20,5 @@ export const NotFound: React.FC = async () => {
     </div>
   )
 }
+
+export default NotFound
