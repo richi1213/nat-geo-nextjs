@@ -1,8 +1,8 @@
-import { HeadingLine } from '@/components';
-import { useTranslation } from 'react-i18next';
+import { HeadingLine } from '@/components/ui'
+import { getTranslations } from 'next-intl/server'
 
-export const StatementTitle: React.FC = () => {
-  const { t } = useTranslation('impact');
+export const StatementTitle: React.FC = async () => {
+  const t = await getTranslations('impact')
   return (
     <div className='flex items-center gap-5'>
       <HeadingLine orientation='vertical' className='h-5' />
@@ -16,5 +16,5 @@ export const StatementTitle: React.FC = () => {
       </a>
       <HeadingLine orientation='vertical' className='h-5' />
     </div>
-  );
-};
+  )
+}

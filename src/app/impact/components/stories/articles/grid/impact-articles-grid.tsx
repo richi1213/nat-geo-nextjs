@@ -1,13 +1,11 @@
-import { ArticlesGridLayout, Loading, MayLikeCard } from '@/components';
-import { useRecentArticlesByCategory } from '@/hooks';
+import { ArticleCategories } from '@/app/enums'
+import { MayLikeCard } from '@/components/ui'
+import { fetchRecentArticlesByCategory } from '@/supabase/api/articles/article-services'
 
-export const ImpactArticlesGrid: React.FC = () => {
-  const { data, isLoading } = useRecentArticlesByCategory('impact');
+export const ImpactArticlesGrid: React.FC = async () => {
+  const data = await fetchRecentArticlesByCategory(ArticleCategories.IMPACT)
 
-  if (isLoading) return <Loading />;
-
-  const recentArticles = data?.articles || [];
-
+  const recentArticles = data?.articles || []
   return (
     <ArticlesGridLayout>
       {recentArticles?.map((article, index) => (
@@ -18,5 +16,5 @@ export const ImpactArticlesGrid: React.FC = () => {
         />
       ))}
     </ArticlesGridLayout>
-  );
-};
+  )
+}

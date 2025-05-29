@@ -1,4 +1,4 @@
-import { ImpactStatement } from '@/pages';
+import { ImpactStatement } from '.'
 
 export const ImpactHero: React.FC = () => {
   return (
@@ -14,5 +14,5 @@ export const ImpactHero: React.FC = () => {
         </div>
       </div>
     </section>
-  );
-};
+  )
+}

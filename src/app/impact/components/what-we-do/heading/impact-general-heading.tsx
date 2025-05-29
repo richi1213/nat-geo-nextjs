@@ -1,8 +1,8 @@
-import { HeadingLine } from '@/components';
-import { useTranslation } from 'react-i18next';
+import { HeadingLine } from '@/components/ui'
+import { getTranslations } from 'next-intl/server'
 
-export const ImpactGeneralHeading: React.FC = () => {
-  const { t } = useTranslation('impact');
+export const ImpactGeneralHeading: React.FC = async () => {
+  const t = await getTranslations('impact')
   return (
     <div className='text-center'>
       <h2 className='md:5xl text-3xl font-bold uppercase text-primary-foreground'>
@@ -10,5 +10,5 @@ export const ImpactGeneralHeading: React.FC = () => {
       </h2>
       <HeadingLine />
     </div>
-  );
-};
+  )
+}

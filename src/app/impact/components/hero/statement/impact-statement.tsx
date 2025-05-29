@@ -1,8 +1,9 @@
-import { useTranslation } from 'react-i18next';
-import { StatementTitle } from '.';
+import { StatementTitle } from '.'
+import Image from 'next/image'
+import { getTranslations } from 'next-intl/server'
 
-export const ImpactStatement: React.FC = () => {
-  const { t } = useTranslation('impact');
+export const ImpactStatement: React.FC = async () => {
+  const t = await getTranslations('impact')
   return (
     <div className='flex flex-col items-center space-y-5'>
       <StatementTitle />
@@ -12,7 +13,11 @@ export const ImpactStatement: React.FC = () => {
       <p className='max-w-3xl text-center text-lg leading-loose'>
         {t('support_diverse_community')}
       </p>
-      <img src='/images/small_ngseal_east.avif' alt='nat geo society logo' />
+      <Image
+        src='/images/small_ngseal_east.avif'
+        alt='nat geo society logo'
+        fill
+      />
     </div>
-  );
-};
+  )
+}
