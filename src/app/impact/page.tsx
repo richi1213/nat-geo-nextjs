@@ -5,7 +5,7 @@ const Impact = () => {
     <div>
       <ImpactHero />
       <WhatWeDo />
-      {/* <ImpactStories /> */}
+      <ImpactStories />
     </div>
   )
 }

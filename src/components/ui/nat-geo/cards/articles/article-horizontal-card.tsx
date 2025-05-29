@@ -1,135 +1,133 @@
-// import { useState } from 'react'
-// import { DeleteArticleDialog } from '@/components/ui/nat-geo'
-// import {
-//   Button,
-//   Card,
-//   CardContent,
-//   DropdownMenu,
-//   DropdownMenuContent,
-//   DropdownMenuItem,
-//   DropdownMenuTrigger,
-// } from '@/components/ui'
-// import Link from 'next/link'
-// import { MoreHorizontal, ScanText } from 'lucide-react'
-// import { cn } from '@/lib/utils'
-// import type { ShowCardArticle } from '@/supabase'
-// import { useTranslations } from 'next-intl'
-// import { getLocalizedString } from '@/utils'
-// import { DEFAULT_LAYOUT_PATHS } from '@/app/enums'
+import { useState } from 'react'
+import { DeleteArticleDialog } from '@/components/ui/nat-geo'
+import {
+  Button,
+  Card,
+  CardContent,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui'
+import Link from 'next/link'
+import { MoreHorizontal, ScanText } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import type { ShowCardArticle } from '@/supabase'
+import { useLocale, useTranslations } from 'next-intl'
+import { getLocalizedString } from '@/utils'
+import { DEFAULT_LAYOUT_PATHS } from '@/app/enums'
+import Image from 'next/image'
 
-// export function ArticleHorizontalCard({
-//   id,
-//   category,
-//   title_en,
-//   title_ka,
-//   cover_image,
-//   className,
-//   style,
-//   slug,
-//   variant = 'default',
-// }: ShowCardArticle) {
-//   const { i18n, t } = useTranslation('common')
-//   const currentLanguage = i18n.language
+export function ArticleHorizontalCard({
+  id,
+  category,
+  title_en,
+  title_ka,
+  cover_image,
+  className,
+  style,
+  slug,
+  variant = 'default',
+}: ShowCardArticle) {
+  const t = useTranslations('common')
+  const locale = useLocale()
 
-//   const title = getLocalizedString(
-//     { title_en, title_ka },
-//     'title',
-//     currentLanguage,
-//   )
+  const title = getLocalizedString({ title_en, title_ka }, 'title', locale)
 
-//   const categoryName = getLocalizedString(category, 'name', currentLanguage)
+  const categoryName = getLocalizedString(category, 'name', locale)
 
-//   const [articleToDelete, setArticleToDelete] = useState<string | null>(null)
+  const [articleToDelete, setArticleToDelete] = useState<string | null>(null)
 
-//   const handleDeleteButtonClick = (id: string) => {
-//     setArticleToDelete(id)
-//   }
+  const handleDeleteButtonClick = (id: string) => {
+    setArticleToDelete(id)
+  }
 
-//   const handleCloseDialog = () => {
-//     setArticleToDelete(null)
-//   }
+  const handleCloseDialog = () => {
+    setArticleToDelete(null)
+  }
 
-//   const CustomCardContent = (
-//     <div className="flex">
-//       <div className="relative w-5/12 overflow-hidden">
-//         <div className="relative aspect-[27/20]">
-//           <img
-//             src={cover_image}
-//             alt={title || title_en}
-//             className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-//           />
-//         </div>
-//       </div>
+  const CustomCardContent = (
+    <div className='flex'>
+      <div className='relative w-5/12 overflow-hidden'>
+        <div className='relative aspect-[27/20]'>
+          <Image
+            src={cover_image}
+            alt={title || title_en}
+            className='absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105'
+            fill
+          />
+        </div>
+      </div>
 
-//       <div className="flex w-7/12 flex-col justify-around -space-y-5 pl-5">
-//         <div className="hidden text-sm font-semibold uppercase tracking-[0.18rem] text-gray-600 md:block">
-//           {categoryName}
-//         </div>
-//         <h3 className="text-lg font-bold md:text-2xl">{title}</h3>
-//         <div className="hidden items-center gap-1 p-0 sm:flex">
-//           <ScanText className="text-primary-foreground" />
-//           <span className="text-sm font-semibold uppercase tracking-[0.16rem]">
-//             {t('read')}
-//           </span>
-//         </div>
-//       </div>
-//     </div>
-//   )
+      <div className='flex w-7/12 flex-col justify-around -space-y-5 pl-5'>
+        <div className='hidden text-sm font-semibold uppercase tracking-[0.18rem] text-gray-600 md:block'>
+          {categoryName}
+        </div>
+        <h3 className='text-lg font-bold md:text-2xl'>{title}</h3>
+        <div className='hidden items-center gap-1 p-0 sm:flex'>
+          <ScanText className='text-primary-foreground' />
+          <span className='text-sm font-semibold uppercase tracking-[0.16rem]'>
+            {t('read')}
+          </span>
+        </div>
+      </div>
+    </div>
+  )
 
-//   if (variant === 'withActions') {
-//     return (
-//       <div className={cn('group', className)} style={style}>
-//         <Card className="group overflow-hidden rounded-none">
-//           <CardContent className="bg-foreground p-0 text-primary-foreground">
-//             <Link
-//               href={`${DEFAULT_LAYOUT_PATHS.ARTICLE}/${slug}`}
-//               className={cn('group block', className)}
-//               style={style}
-//             >
-//               {CustomCardContent}
-//             </Link>
-//             <div className="absolute right-2 top-2">
-//               <DropdownMenu>
-//                 <DropdownMenuTrigger asChild>
-//                   <Button
-//                     variant="ghost"
-//                     className="h-8 w-8 rounded-none p-0 hover:bg-gray-50"
-//                   >
-//                     <span className="sr-only">Open menu</span>
-//                     <MoreHorizontal className="h-4 w-4" />
-//                   </Button>
-//                 </DropdownMenuTrigger>
-//                 <DropdownMenuContent align="end">
-//                   <DropdownMenuItem onClick={() => handleDeleteButtonClick(id)}>
-//                     {t('delete')}
-//                   </DropdownMenuItem>
-//                 </DropdownMenuContent>
-//               </DropdownMenu>
-//             </div>
-//           </CardContent>
-//         </Card>
+  if (variant === 'withActions') {
+    return (
+      <div className={cn('group', className)} style={style}>
+        <Card className='group overflow-hidden rounded-none'>
+          <CardContent className='bg-foreground p-0 text-primary-foreground'>
+            <Link
+              href={`${DEFAULT_LAYOUT_PATHS.ARTICLE}/${slug}`}
+              className={cn('group block', className)}
+              style={style}
+            >
+              {CustomCardContent}
+            </Link>
+            <div className='absolute right-2 top-2'>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button
+                    variant='ghost'
+                    className='h-8 w-8 rounded-none p-0 hover:bg-gray-50'
+                  >
+                    <span className='sr-only'>Open menu</span>
+                    <MoreHorizontal className='h-4 w-4' />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align='end'>
+                  <DropdownMenuItem onClick={() => handleDeleteButtonClick(id)}>
+                    {t('delete')}
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </div>
+          </CardContent>
+        </Card>
 
-//         {articleToDelete && (
-//           <DeleteArticleDialog
-//             articleId={articleToDelete}
-//             onClose={handleCloseDialog}
-//           />
-//         )}
-//       </div>
-//     )
-//   }
+        {articleToDelete && (
+          <DeleteArticleDialog
+            articleId={articleToDelete}
+            onClose={handleCloseDialog}
+          />
+        )}
+      </div>
+    )
+  }
 
-//   return (
-//     <Link
-//       href={`${DEFAULT_LAYOUT_PATHS.ARTICLE}/${slug}`}
-//       className={cn('group block', className)}
-//       style={style}
-//     >
-//       <Card className="group overflow-hidden rounded-none">
-//         <CardContent className="bg-foreground p-0 text-primary-foreground">
-//           {CustomCardContent}
-//         </CardContent>
-//       </Card>
-//     </Link>
-//   )
-// }
+  return (
+    <Link
+      href={`${DEFAULT_LAYOUT_PATHS.ARTICLE}/${slug}`}
+      className={cn('group block', className)}
+      style={style}
+    >
+      <Card className='group overflow-hidden rounded-none'>
+        <CardContent className='bg-foreground p-0 text-primary-foreground'>
+          {CustomCardContent}
+        </CardContent>
+      </Card>
+    </Link>
+  )
+}

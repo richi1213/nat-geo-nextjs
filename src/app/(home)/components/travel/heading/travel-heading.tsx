@@ -1,7 +1,7 @@
 import { HeadingLine } from '@/components/ui'
 import { getTranslations } from 'next-intl/server'
 
-export const Heading: React.FC = async () => {
+export const TravelHeading: React.FC = async () => {
   const t = await getTranslations('home')
 
   return (

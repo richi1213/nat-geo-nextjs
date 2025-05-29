@@ -7,7 +7,8 @@ export const ImpactFigure: React.FC = () => {
         src='/images/impact-figure.avif'
         alt='impact picture'
         className='aspect-[403/255] object-cover'
-        fill
+        width={380}
+        height={245}
       />
     </figure>
   )

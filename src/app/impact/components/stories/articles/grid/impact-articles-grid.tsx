@@ -1,4 +1,5 @@
 import { ArticleCategories } from '@/app/enums'
+import { ArticlesGridLayout } from '@/components/layouts/articles'
 import { MayLikeCard } from '@/components/ui'
 import { fetchRecentArticlesByCategory } from '@/supabase/api/articles/article-services'
 

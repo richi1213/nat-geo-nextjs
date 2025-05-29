@@ -7,7 +7,7 @@
 //   AlertDialogFooter,
 //   AlertDialogHeader,
 //   AlertDialogTitle,
-// } from '@/components'
+// } from '@/components/ui'
 // import type { DeleteArticleDialogProps } from './types'
 // import { useDeleteArticle } from '@/hooks'
 // import { useTranslations } from 'next-intl'
@@ -34,13 +34,13 @@
 //     >
 //       <AlertDialogContent>
 //         <AlertDialogHeader>
-//           <AlertDialogTitle className="text-foreground">
+//           <AlertDialogTitle className='text-foreground'>
 //             {t('deleteConfirmation')}
 //           </AlertDialogTitle>
 //           <AlertDialogDescription>{t('deleteWarning')}</AlertDialogDescription>
 //         </AlertDialogHeader>
 //         <AlertDialogFooter>
-//           <AlertDialogCancel onClick={onClose} className="text-foreground">
+//           <AlertDialogCancel onClick={onClose} className='text-foreground'>
 //             {t('cancel')}
 //           </AlertDialogCancel>
 //           <AlertDialogAction onClick={handleDelete} disabled={isPending}>

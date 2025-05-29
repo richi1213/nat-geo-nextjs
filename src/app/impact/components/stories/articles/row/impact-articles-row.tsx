@@ -1,20 +1,21 @@
+'use client'
+
 import {
   ArticleHorizontalCard,
   LinkButton,
   VirtualizedList,
-} from '@/components';
-import { useArticlesByCategory } from '@/hooks';
-import { estimateRowHeight } from '@/utils';
-import { cn } from '@/lib/utils';
-import { RefreshCcw } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+} from '@/components/ui'
+import { estimateRowHeight } from '@/utils'
+import { cn } from '@/lib/utils'
+import { RefreshCcw } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 
 export const ImpactArticlesRow: React.FC = () => {
-  const { t } = useTranslation('common');
+  const t = useTranslations('common')
   const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isFetching } =
-    useArticlesByCategory('impact');
+    useArticlesByCategory('impact')
 
-  const articles = data ? data.pages.flatMap((page) => page.articles) : [];
+  const articles = data ? data.pages.flatMap((page) => page.articles) : []
 
   return (
     <div className='mb-0 mt-6 space-x-4'>
@@ -38,5 +39,5 @@ export const ImpactArticlesRow: React.FC = () => {
         </LinkButton>
       </div>
     </div>
-  );
-};
+  )
+}
