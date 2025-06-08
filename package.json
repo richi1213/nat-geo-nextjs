@@ -23,6 +23,7 @@
     "@radix-ui/react-visually-hidden": "^1.1.2",
     "@supabase/ssr": "^0.6.1",
     "@supabase/supabase-js": "^2.49.1",
+    "@tanstack/react-query": "^5.80.3",
     "@tanstack/react-virtual": "^3.13.9",
     "add": "^2.0.6",
     "class-variance-authority": "^0.7.1",

@@ -16,7 +16,8 @@ export const ImpactStatement: React.FC = async () => {
       <Image
         src='/images/small_ngseal_east.avif'
         alt='nat geo society logo'
-        fill
+        width={400}
+        height={267}
       />
     </div>
   )

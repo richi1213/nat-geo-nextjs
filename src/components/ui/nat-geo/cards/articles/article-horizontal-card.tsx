@@ -1,25 +1,22 @@
-import { useState } from 'react'
-import { DeleteArticleDialog } from '@/components/ui/nat-geo'
 import {
   Button,
   Card,
   CardContent,
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui'
 import Link from 'next/link'
 import { MoreHorizontal, ScanText } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import type { ShowCardArticle } from '@/supabase'
 import { useLocale, useTranslations } from 'next-intl'
 import { getLocalizedString } from '@/utils'
 import { DEFAULT_LAYOUT_PATHS } from '@/app/enums'
 import Image from 'next/image'
+import { type ShowCardArticle } from '@/supabase/types'
 
 export function ArticleHorizontalCard({
-  id,
+  // id,
   category,
   title_en,
   title_ka,
@@ -36,15 +33,15 @@ export function ArticleHorizontalCard({
 
   const categoryName = getLocalizedString(category, 'name', locale)
 
-  const [articleToDelete, setArticleToDelete] = useState<string | null>(null)
+  // const [articleToDelete, setArticleToDelete] = useState<string | null>(null)
 
-  const handleDeleteButtonClick = (id: string) => {
-    setArticleToDelete(id)
-  }
+  // const handleDeleteButtonClick = (id: string) => {
+  //   setArticleToDelete(id)
+  // }
 
-  const handleCloseDialog = () => {
-    setArticleToDelete(null)
-  }
+  // const handleCloseDialog = () => {
+  //   setArticleToDelete(null)
+  // }
 
   const CustomCardContent = (
     <div className='flex'>
@@ -98,21 +95,21 @@ export function ArticleHorizontalCard({
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align='end'>
-                  <DropdownMenuItem onClick={() => handleDeleteButtonClick(id)}>
+                  {/* <DropdownMenuItem onClick={() => handleDeleteButtonClick(id)}>
                     {t('delete')}
-                  </DropdownMenuItem>
+                  </DropdownMenuItem> */}
                 </DropdownMenuContent>
               </DropdownMenu>
             </div>
           </CardContent>
         </Card>
 
-        {articleToDelete && (
+        {/* {articleToDelete && (
           <DeleteArticleDialog
             articleId={articleToDelete}
             onClose={handleCloseDialog}
           />
-        )}
+        )} */}
       </div>
     )
   }

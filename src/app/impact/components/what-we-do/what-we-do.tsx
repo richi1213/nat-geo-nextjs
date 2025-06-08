@@ -1,4 +1,4 @@
-import { ImpactContent, ImpactGeneralHeading } from '.';
+import { ImpactContent, ImpactGeneralHeading } from '.'
 
 export const WhatWeDo: React.FC = () => {
   return (
@@ -8,5 +8,5 @@ export const WhatWeDo: React.FC = () => {
         <ImpactContent />
       </article>
     </section>
-  );
-};
+  )
+}
