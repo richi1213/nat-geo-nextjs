@@ -1,4 +1,5 @@
-import { useVirtualizedRow } from '@/hooks/react-virtual'
+'use client'
+
 import type { VirtualizedListProps } from './types'
 
 export const VirtualizedList = <T,>({
@@ -21,7 +22,7 @@ export const VirtualizedList = <T,>({
       ref={parentRef}
       className='h-[85vh] w-full space-y-4 overflow-auto scrollbar-hide'
     >
-      <div
+      {/* <div
         className='relative mb-0 w-full'
         style={{
           height: `${rowVirtualizer.getTotalSize()}px`,
@@ -47,7 +48,7 @@ export const VirtualizedList = <T,>({
             </div>
           )
         })}
-      </div>
+      </div> */}
     </div>
   )
 }
