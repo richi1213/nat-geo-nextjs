@@ -1,19 +1,21 @@
-import { useState, useRef } from 'react';
+'use client'
+
+import { useState, useRef } from 'react'
 
 export const useVideoPlayer = () => {
-  const [isPlaying, setIsPlaying] = useState(true);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isPlaying, setIsPlaying] = useState(true)
+  const videoRef = useRef<HTMLVideoElement>(null)
 
   const togglePlay = () => {
     if (videoRef.current) {
       if (isPlaying) {
-        videoRef.current.pause();
+        videoRef.current.pause()
       } else {
-        videoRef.current.play();
+        videoRef.current.play()
       }
-      setIsPlaying(!isPlaying);
+      setIsPlaying(!isPlaying)
     }
-  };
+  }
 
-  return { isPlaying, videoRef, togglePlay };
-};
+  return { isPlaying, videoRef, togglePlay }
+}
