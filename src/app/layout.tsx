@@ -5,42 +5,7 @@ import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
 import { Toaster } from '@/components/ui'
 import { ThemeProvider } from '@/components/theme/theme-provider'
-import localFont from 'next/font/local'
-
-const natGeoFont = localFont({
-  variable: '--font-nat-geo',
-  src: [
-    {
-      path: './fonts/geographeditweb-regular.woff2',
-      weight: '400',
-      style: 'normal',
-    },
-    {
-      path: './fonts/geographeditweb-medium.woff2',
-      weight: '500',
-      style: 'normal',
-    },
-    {
-      path: './fonts/geographeditweb-regularitalic.woff2',
-      weight: '400',
-      style: 'italic',
-    },
-    {
-      path: './fonts/geographweb-bold.woff2',
-      weight: '700',
-      style: 'normal',
-    },
-  ],
-  display: 'swap',
-})
-
-const natGeoRegular2 = localFont({
-  variable: '--font-nat-geo-regular-2',
-  src: './fonts/geographweb-regular.woff2',
-  weight: '400',
-  style: 'normal',
-  display: 'swap',
-})
+import { fonts, natGeoEn } from '@/utils/fonts'
 
 export default async function RootLayout({
   children,
@@ -48,15 +13,18 @@ export default async function RootLayout({
   children: React.ReactNode
 }>) {
   const locale = await getLocale()
+
+  const selectedFont = fonts[locale as keyof typeof fonts] || natGeoEn
+
   return (
     <html
       lang={locale}
       suppressHydrationWarning
-      className={`${natGeoFont.variable} ${natGeoRegular2.variable}`}
+      className={selectedFont.className}
     >
       <body>
         <ThemeProvider>
-          <NextIntlClientProvider>
+          <NextIntlClientProvider locale={locale}>
             <header>
               <Navbar />
             </header>

@@ -12,9 +12,6 @@ import { useTranslations } from 'next-intl'
 
 export const ImpactArticlesRow: React.FC = () => {
   const t = useTranslations('common')
-  const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isFetching } =
-    useArticlesByCategory('impact')
-  const articles = data ? data.pages.flatMap((page) => page.articles) : []
 
   return (
     <div className='mb-0 mt-6 space-x-4'>

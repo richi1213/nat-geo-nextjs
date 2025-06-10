@@ -10,13 +10,6 @@ export const VirtualizedList = <T,>({
   overscan = 5,
   paddingEnd = 0,
 }: VirtualizedListProps<T>) => {
-  const { parentRef, rowVirtualizer } = useVirtualizedRow({
-    itemCount,
-    estimateSize,
-    overscan,
-    paddingEnd,
-  })
-
   return (
     <div
       ref={parentRef}
