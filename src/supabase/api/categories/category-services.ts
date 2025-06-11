@@ -1,11 +1,11 @@
 import type { ArticleCategory, Category } from '@/supabase/types'
 import { createClient } from '@/utils/supabase/server'
 
-const supabase = await createClient()
-
 export const getCategoryIdByName = async (
   categoryNameEn: ArticleCategory,
 ): Promise<string> => {
+  const supabase = await createClient()
+
   const { data, error } = await supabase
     .from('categories')
     .select('id')
@@ -22,6 +22,8 @@ export const getCategoryIdByName = async (
 export const getCategoryByName = async (
   categoryNameEn: ArticleCategory,
 ): Promise<Category> => {
+  const supabase = await createClient()
+
   const { data, error } = await supabase
     .from('categories')
     .select('*')
@@ -36,6 +38,8 @@ export const getCategoryByName = async (
 }
 
 export const getCategorySlug = async (id: string): Promise<string> => {
+  const supabase = await createClient()
+
   const { data, error } = await supabase
     .from('categories')
     .select('slug')
@@ -50,6 +54,8 @@ export const getCategorySlug = async (id: string): Promise<string> => {
 }
 
 export const getCategoryById = async (id: string): Promise<Category> => {
+  const supabase = await createClient()
+
   const { data, error } = await supabase
     .from('categories')
     .select('*')

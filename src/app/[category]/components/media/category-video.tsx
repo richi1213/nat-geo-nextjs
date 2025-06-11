@@ -1,3 +1,5 @@
+'use client'
+
 import { useVideoPlayer } from '@/hooks/use-video-player'
 import { Play, Pause } from 'lucide-react'
 
