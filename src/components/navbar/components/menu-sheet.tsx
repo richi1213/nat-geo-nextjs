@@ -37,31 +37,37 @@ export const MenuSheet: React.FC<PropsWithChildren> = ({ children }) => {
             <ul className='space-y-16 text-5xl'>
               <li>
                 <SheetClose asChild>
-                  <Link href={ArticleCategories.ANIMALS}>{t('animals')}</Link>
+                  <Link href={`/${ArticleCategories.ANIMALS}`}>
+                    {t('animals')}
+                  </Link>
                 </SheetClose>
               </li>
               <li>
                 <SheetClose asChild>
-                  <Link href={ArticleCategories.ENVIRONMENT}>
+                  <Link href={`/${ArticleCategories.ENVIRONMENT}`}>
                     {t('environment')}
                   </Link>
                 </SheetClose>
               </li>
               <li>
                 <SheetClose asChild>
-                  <Link href={ArticleCategories.HISTORY}>
+                  <Link href={`/${ArticleCategories.HISTORY}`}>
                     {t('history_and_culture')}
                   </Link>
                 </SheetClose>
               </li>
               <li>
                 <SheetClose asChild>
-                  <Link href={ArticleCategories.SCIENCE}>{t('science')}</Link>
+                  <Link href={`/${ArticleCategories.SCIENCE}`}>
+                    {t('science')}
+                  </Link>
                 </SheetClose>
               </li>
               <li>
                 <SheetClose asChild>
-                  <Link href={ArticleCategories.TRAVEL}>{t('travel')}</Link>
+                  <Link href={`/${ArticleCategories.TRAVEL}`}>
+                    {t('travel')}
+                  </Link>
                 </SheetClose>
               </li>
             </ul>
@@ -146,7 +152,9 @@ export const MenuSheet: React.FC<PropsWithChildren> = ({ children }) => {
                 </a>
               </li>
               <li>
-                <a href='/impact/'>{t('learn_about_our_impact')}</a>
+                <Link href={`/${ArticleCategories.IMPACT}`} target='_blank'>
+                  {t('learn_about_our_impact')}
+                </Link>
               </li>
               <li>
                 <a
