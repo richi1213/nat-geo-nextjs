@@ -6,6 +6,7 @@ import type {
   InsertArticle,
 } from '@/supabase/types'
 import { createClient } from '@/utils/supabase/server'
+import { notFound } from 'next/navigation'
 
 export const fetchRecentArticlesByCategory = async (
   categoryNameEn: ArticleCategory,
@@ -99,11 +100,7 @@ export const getArticleBySlug = async (slug: string): Promise<Article> => {
     .single()
 
   if (error) {
-    throw new Error(error.message)
-  }
-
-  if (!data) {
-    throw new Error('Article not found')
+    notFound()
   }
 
   return data as Article
@@ -219,6 +216,53 @@ export const postArticle = async (
     }
   } catch (err) {
     console.error('Error during article insertion:', err)
+    throw err
+  }
+}
+
+export const getAllArticleSlugs = async (options?: {
+  limit?: number
+  orderBy?: { column: string; ascending: boolean }
+}): Promise<{ slug: string; category_slug: string }[]> => {
+  const supabase = await createClient()
+
+  try {
+    let query = supabase.from('articles').select(`
+        slug,
+        categories!inner(slug)
+      `)
+
+    if (options?.orderBy) {
+      query = query.order(options.orderBy.column, {
+        ascending: options.orderBy.ascending,
+      })
+    }
+
+    if (options?.limit) {
+      query = query.limit(options.limit)
+    }
+
+    const { data, error } = await query
+
+    if (error) {
+      throw new Error(`Error fetching slugs: ${error.message}`)
+    }
+
+    return (
+      data
+        ?.filter(
+          (
+            article,
+          ): article is { slug: string; categories: { slug: string } } =>
+            article.slug !== null,
+        )
+        .map((article) => ({
+          slug: article.slug,
+          category_slug: article.categories.slug,
+        })) || []
+    )
+  } catch (err) {
+    console.error('Error in getAllArticleSlugs:', err)
     throw err
   }
 }
