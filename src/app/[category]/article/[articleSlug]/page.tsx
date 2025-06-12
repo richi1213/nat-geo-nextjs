@@ -13,6 +13,8 @@ import Link from 'next/link'
 import { getArticleBySlug } from '@/supabase/api/articles/article-services'
 import { fetchAuthorById } from '@/supabase/api/profiles/profile-services'
 import { getCategoryById } from '@/supabase/api/categories/category-services'
+import { notFound } from 'next/navigation'
+import { ArticleCategories } from '@/app/enums'
 
 // You might also use generateStaticParams here if you want to pre-render
 // specific articles, but for demonstration, let's just use runtime params.
@@ -26,13 +28,21 @@ import { getCategoryById } from '@/supabase/api/categories/category-services'
 //   }));
 // }
 
-export const generateStaticParams = async () => {}
+// generateStaticParams to dynamically generate its own segments using parents returned params.category
 
-const SingleArticlePage: React.FC = async () => {
+const SingleArticlePage: React.FC<{
+  params: Promise<{ category: ArticleCategories; articleSlug: string }>
+}> = async ({ params }) => {
+  const { category, articleSlug } = await params
+
   const t = await getTranslations('common')
   const locale = await getLocale()
 
-  //   const { articleSlug, category } = useParams()
+  const article = await getArticleBySlug(articleSlug)
+
+  if (!article) {
+    notFound()
+  }
 
   const {
     id,
@@ -43,12 +53,10 @@ const SingleArticlePage: React.FC = async () => {
     created_at,
     content,
     category_id,
-  } = (await getArticleBySlug(articleSlug!)?.data) || {}
+  } = article
 
-  const { data: articleCategory } = await getCategoryById(category_id!)
-
-  const { first_name, last_name, email } =
-    (await fetchAuthorById(author_id as string)?.data) || {}
+  const articleCategory = await getCategoryById(category_id)
+  const { first_name, last_name, email } = await fetchAuthorById(author_id)
 
   const categoryName = articleCategory
     ? getLocalizedString(

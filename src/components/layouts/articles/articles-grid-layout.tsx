@@ -1,4 +1,4 @@
-import { PropsWithChildren } from 'react';
+import { PropsWithChildren } from 'react'
 
 export const ArticlesGridLayout: React.FC<PropsWithChildren> = ({
   children,
@@ -9,5 +9,5 @@ export const ArticlesGridLayout: React.FC<PropsWithChildren> = ({
         {children}
       </div>
     </div>
-  );
-};
+  )
+}

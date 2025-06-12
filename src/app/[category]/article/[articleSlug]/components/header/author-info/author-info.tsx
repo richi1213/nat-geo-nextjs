@@ -1,3 +1,5 @@
+'use client'
+
 import { Button } from '@/components/ui'
 import { Link, Mail } from 'lucide-react'
 import type { AuthorInfoProps } from './types'
