@@ -23,9 +23,7 @@ export const revalidate = 3600 * 24
 
 export async function generateStaticParams() {
   try {
-    const articles = await getAllArticleSlugs({
-      limit: 50,
-    })
+    const articles = await getAllArticleSlugs()
     return articles.map((article) => ({
       category: article.category_slug,
       articleSlug: article.slug,
@@ -36,7 +34,7 @@ export async function generateStaticParams() {
   }
 }
 
-export const dynamicParams = true
+export const dynamicParams = false
 
 const SingleArticlePage: React.FC<SingleArticlePageProps> = async ({
   params,

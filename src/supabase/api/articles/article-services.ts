@@ -5,6 +5,7 @@ import type {
   Article,
   InsertArticle,
 } from '@/supabase/types'
+import { createBuildTimeClient } from '@/utils/supabase/build-time'
 import { createClient } from '@/utils/supabase/server'
 import { notFound } from 'next/navigation'
 
@@ -224,7 +225,7 @@ export const getAllArticleSlugs = async (options?: {
   limit?: number
   orderBy?: { column: string; ascending: boolean }
 }): Promise<{ slug: string; category_slug: string }[]> => {
-  const supabase = await createClient()
+  const supabase = await createBuildTimeClient()
 
   try {
     let query = supabase.from('articles').select(`

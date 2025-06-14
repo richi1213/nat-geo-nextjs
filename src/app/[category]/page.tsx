@@ -14,12 +14,13 @@ export const dynamicParams = false
 const Category: React.FC<{
   params: { category: ArticleCategories }
 }> = async ({ params }) => {
-  const data = await getCategoryByName(params.category)
+  const { category } = await params
+  const data = await getCategoryByName(category)
 
   return (
     <div>
       <CategoryHeader categoryData={data} />
-      <CategoryArticles category={params.category} />
+      <CategoryArticles category={category} />
     </div>
   )
 }
