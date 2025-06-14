@@ -20,6 +20,7 @@ import { notFound } from 'next/navigation'
 import { SingleArticlePageProps } from '@/app/[category]/article/[articleSlug]/types'
 
 export const revalidate = 3600 * 24
+export const dynamicParams = false
 
 export async function generateStaticParams() {
   try {
@@ -33,8 +34,6 @@ export async function generateStaticParams() {
     return []
   }
 }
-
-export const dynamicParams = false
 
 const SingleArticlePage: React.FC<SingleArticlePageProps> = async ({
   params,
@@ -79,7 +78,7 @@ const SingleArticlePage: React.FC<SingleArticlePageProps> = async ({
   )
 
   return (
-    <article>
+    <article className='bg-foreground text-primary-foreground'>
       <SingleArticleHeader>
         <SingleArticleHeading>
           <Button className='h-6 rounded-none border-2 border-background bg-foreground px-2 text-xs font-bold uppercase tracking-widest text-primary-foreground hover:bg-background hover:text-foreground'>
