@@ -17,10 +17,9 @@ import { emailAtom } from '@/atoms/email-atom'
 import Link from 'next/link'
 
 const SignUp = () => {
-  const t = useTranslations(['header', 'notifications'])
-
+  const tH = useTranslations('header')
+  const t = useTranslations('notifications')
   const email = useAtomValue(emailAtom)
-
   const router = useRouter()
 
   const [showPassword, setShowPassword] = useState(false)
@@ -65,17 +64,17 @@ const SignUp = () => {
     <>
       <div className='mb-8 text-secondary'>
         <h2 className='mb-2 text-2xl font-semibold'>
-          {t('create_account_title')}
+          {tH('create_account_title')}
         </h2>
         <p>
-          {t('create_account_description')} <br />
-          {t('create_your_account_using')}{' '}
+          {tH('create_account_description')} <br />
+          {tH('create_your_account_using')}{' '}
           <span className='font-semibold'>{email}</span>{' '}
           <Link
             href={`/${DEFAULT_LAYOUT_PATHS.AUTH}`}
             className='text-blue-600 hover:underline'
           >
-            {t('edit')}
+            {tH('edit')}
           </Link>
         </p>
       </div>
@@ -83,7 +82,7 @@ const SignUp = () => {
       <Form action={formAction} className='space-y-6'>
         <Input
           {...register('firstName')}
-          placeholder={t('placeholder_first_name')}
+          placeholder={tH('placeholder_first_name')}
           className='h-12 bg-gray-100'
           name='firstName'
         />
@@ -91,14 +90,14 @@ const SignUp = () => {
         <Input
           {...register('lastName')}
           name='lastName'
-          placeholder={t('placeholder_last_name')}
+          placeholder={tH('placeholder_last_name')}
           className='h-12 bg-gray-100'
         />
 
         <Input
           {...register('userName')}
           name='userName'
-          placeholder={t('placeholder_username')}
+          placeholder={tH('placeholder_username')}
           className='h-12 bg-gray-100'
         />
 
@@ -106,7 +105,7 @@ const SignUp = () => {
           <Input
             {...register('password')}
             name='password'
-            placeholder={t('placeholder_password')}
+            placeholder={tH('placeholder_password')}
             className='h-12 bg-gray-100 pr-10'
             type={showPassword ? 'text' : 'password'}
           />
@@ -128,7 +127,7 @@ const SignUp = () => {
           className='h-12 w-full bg-primary text-base font-semibold hover:bg-primary-foreground hover:text-foreground'
           disabled={isPending}
         >
-          {t('agree_and_continue')}
+          {tH('agree_and_continue')}
         </Button>
       </Form>
     </>

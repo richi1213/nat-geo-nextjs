@@ -10,19 +10,19 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { AuthError, type AuthResponse } from '@supabase/supabase-js'
 import { useAtomValue } from 'jotai'
 import { EyeIcon, EyeOffIcon } from 'lucide-react'
-import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useActionState, useState, useTransition } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
+import Link from 'next/link'
 
 const SignIn = () => {
   const t = useTranslations('header')
+  const tH = useTranslations('notifications')
   const router = useRouter()
   const [showPassword, setShowPassword] = useState(false)
   const [isPending, startTransition] = useTransition()
-
   const email = useAtomValue(emailAtom)
 
   const [, formAction] = useActionState<AuthResponse, FormData>(
@@ -31,7 +31,7 @@ const SignIn = () => {
         const result: AuthResponse = await signIn(formData)
 
         if (result.data.user) {
-          toast.success(t('successfully_logged_in', { ns: 'notifications' }))
+          toast.success(tH('successfully_logged_in'))
           router.push(DEFAULT_LAYOUT_PATHS.HOME)
           localStorage.removeItem('authEmail')
         } else {
