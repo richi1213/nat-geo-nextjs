@@ -2,7 +2,6 @@ import { DEFAULT_LAYOUT_PATHS } from '@/app/enums'
 import { Card, CardContent, LinkButton } from '@/components/ui'
 import { X } from 'lucide-react'
 import { type PropsWithChildren } from 'react'
-
 const AuthLayout: React.FC<PropsWithChildren> = ({ children }) => {
   return (
     <div
@@ -23,5 +22,4 @@ const AuthLayout: React.FC<PropsWithChildren> = ({ children }) => {
     </div>
   )
 }
-
 export default AuthLayout
