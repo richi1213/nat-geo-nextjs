@@ -6,13 +6,14 @@ import type {
   InsertArticle,
 } from '@/supabase/types'
 import { createBuildTimeClient } from '@/utils/supabase/build-time'
-import { createClient } from '@/utils/supabase/server'
+import { createClientSideClient } from '@/utils/supabase/client'
+import { createServerSideClient } from '@/utils/supabase/server'
 import { notFound } from 'next/navigation'
 
 export const fetchRecentArticlesByCategory = async (
   categoryNameEn: ArticleCategory,
 ): Promise<{ articles: ShowCardArticle[] }> => {
-  const supabase = await createClient()
+  const supabase = await createServerSideClient()
 
   try {
     const categoryId = await getCategoryIdByName(categoryNameEn)
@@ -50,7 +51,7 @@ export const fetchArticlesByCategory = async (
   page: number = 1,
   pageSize: number = 5,
 ): Promise<{ articles: ShowCardArticle[]; hasNextPage: boolean }> => {
-  const supabase = await createClient()
+  const supabase = createClientSideClient()
 
   try {
     const start = (page - 1) * pageSize + 5 // Skip the first 6 items for subsequent pages
@@ -91,7 +92,7 @@ export const fetchArticlesByCategory = async (
 }
 
 export const getArticleBySlug = async (slug: string): Promise<Article> => {
-  const supabase = await createClient()
+  const supabase = await createServerSideClient()
 
   const { data, error } = await supabase
     .from('articles')
@@ -116,7 +117,7 @@ export const fetchMayLikeArticles = async ({
   currentCategoryId: string
   currentAuthorId: string
 }): Promise<{ articles: ShowCardArticle[] }> => {
-  const supabase = await createClient()
+  const supabase = await createServerSideClient()
 
   try {
     const { data, error } = await supabase
@@ -154,7 +155,7 @@ export const fetchRandomArticles = async (
   limit: number = 9,
   categoryNameEn?: ArticleCategory,
 ): Promise<ShowCardArticle[]> => {
-  const supabase = await createClient()
+  const supabase = await createServerSideClient()
 
   try {
     let query = supabase
@@ -197,7 +198,7 @@ export const fetchRandomArticles = async (
 export const postArticle = async (
   articleData: InsertArticle,
 ): Promise<void> => {
-  const supabase = await createClient()
+  const supabase = await createServerSideClient()
 
   try {
     const { error } = await supabase.from('articles').insert([
@@ -225,7 +226,7 @@ export const getAllArticleSlugs = async (options?: {
   limit?: number
   orderBy?: { column: string; ascending: boolean }
 }): Promise<{ slug: string; category_slug: string }[]> => {
-  const supabase = await createBuildTimeClient()
+  const supabase = createBuildTimeClient()
 
   try {
     let query = supabase.from('articles').select(`

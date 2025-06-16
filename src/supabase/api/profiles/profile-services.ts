@@ -1,8 +1,8 @@
 import { Tables } from '@/supabase/supabase.types'
-import { createClient } from '@/utils/supabase/server'
+import { createServerSideClient } from '@/utils/supabase/server'
 
 export const checkIfUserExists = async (email: string): Promise<boolean> => {
-  const supabase = await createClient()
+  const supabase = await createServerSideClient()
   const { data, error } = await supabase
     .from('profiles')
     .select('email')
@@ -19,7 +19,7 @@ export const checkIfUserExists = async (email: string): Promise<boolean> => {
 export const fetchAuthorById = async (
   id: string,
 ): Promise<Tables<'profiles'>> => {
-  const supabase = await createClient()
+  const supabase = await createServerSideClient()
 
   const { data, error } = await supabase
     .from('profiles')

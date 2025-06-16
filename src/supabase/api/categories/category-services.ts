@@ -1,10 +1,11 @@
 import type { ArticleCategory, Category } from '@/supabase/types'
-import { createClient } from '@/utils/supabase/server'
+import { createClientSideClient } from '@/utils/supabase/client'
+import { createServerSideClient } from '@/utils/supabase/server'
 
 export const getCategoryIdByName = async (
   categoryNameEn: ArticleCategory,
 ): Promise<string> => {
-  const supabase = await createClient()
+  const supabase = createClientSideClient()
 
   const { data, error } = await supabase
     .from('categories')
@@ -22,7 +23,7 @@ export const getCategoryIdByName = async (
 export const getCategoryByName = async (
   categoryNameEn: ArticleCategory,
 ): Promise<Category> => {
-  const supabase = await createClient()
+  const supabase = await createServerSideClient()
 
   const { data, error } = await supabase
     .from('categories')
@@ -38,7 +39,7 @@ export const getCategoryByName = async (
 }
 
 export const getCategorySlug = async (id: string): Promise<string> => {
-  const supabase = await createClient()
+  const supabase = await createServerSideClient()
 
   const { data, error } = await supabase
     .from('categories')
@@ -54,7 +55,7 @@ export const getCategorySlug = async (id: string): Promise<string> => {
 }
 
 export const getCategoryById = async (id: string): Promise<Category> => {
-  const supabase = await createClient()
+  const supabase = await createServerSideClient()
 
   const { data, error } = await supabase
     .from('categories')

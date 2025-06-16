@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Session } from '@supabase/supabase-js'
-import { createClient } from '@/utils/supabase/client'
+import { createClientSideClient } from '@/utils/supabase/client'
 
 export const useAuth = () => {
   const [session, setSession] = useState<Session | null>(null)
-  const supabase = createClient()
+  const supabase = createClientSideClient()
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {

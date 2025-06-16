@@ -1,5 +1,5 @@
 import { ArticleCategory } from '@/supabase/types'
-import { CategoryArticlesGrid } from '.'
+import { CategoryArticlesGrid, CategoryArticlesRow } from '.'
 
 export const CategoryArticles: React.FC<{ category: ArticleCategory }> = ({
   category,
@@ -8,7 +8,7 @@ export const CategoryArticles: React.FC<{ category: ArticleCategory }> = ({
     <section>
       <div className='mx-auto w-full max-w-5xl space-y-16 px-8'>
         <CategoryArticlesGrid category={category} />
-        {/* <CategoryArticlesRow /> */}
+        <CategoryArticlesRow />
       </div>
     </section>
   )

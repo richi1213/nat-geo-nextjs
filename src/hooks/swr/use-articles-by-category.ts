@@ -1,3 +1,5 @@
+'use client'
+
 import useSWRInfinite from 'swr/infinite'
 import { fetchArticlesByCategory } from '@/supabase/api/articles/article-services'
 import { type PageData } from '@/hooks/swr/types'
@@ -65,8 +67,8 @@ export const useArticlesByCategory = (category: ArticleCategory) => {
     hasNextPage,
     fetchNextPage,
     refetch,
-    // mutate,
-    // size,
     // setSize,
+    // size,
+    // mutate,
   }
 }
