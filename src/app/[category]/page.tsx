@@ -12,7 +12,7 @@ export const generateStaticParams = async () => {
 export const dynamicParams = false
 
 const Category: React.FC<{
-  params: { category: ArticleCategories }
+  params: Promise<{ category: ArticleCategories }>
 }> = async ({ params }) => {
   const { category } = await params
   const data = await getCategoryByName(category)
