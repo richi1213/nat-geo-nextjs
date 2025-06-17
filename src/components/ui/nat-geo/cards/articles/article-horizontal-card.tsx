@@ -79,7 +79,8 @@ export function ArticleHorizontalCard({
         <Card className='group overflow-hidden rounded-none'>
           <CardContent className='bg-foreground p-0 text-primary-foreground'>
             <Link
-              href={`${DEFAULT_LAYOUT_PATHS.ARTICLE}/${slug}`}
+              // href={`${DEFAULT_LAYOUT_PATHS.ARTICLE}/${slug}`}
+              href={`/${category.slug}/${DEFAULT_LAYOUT_PATHS.ARTICLE}/${slug}`}
               className={cn('group block', className)}
               style={style}
             >
@@ -118,7 +119,7 @@ export function ArticleHorizontalCard({
 
   return (
     <Link
-      href={`${DEFAULT_LAYOUT_PATHS.ARTICLE}/${slug}`}
+      href={`/${category.slug}/${DEFAULT_LAYOUT_PATHS.ARTICLE}/${slug}`}
       className={cn('group block', className)}
       style={style}
     >

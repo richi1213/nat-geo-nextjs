@@ -41,6 +41,7 @@ const SingleArticlePage: React.FC<SingleArticlePageProps> = async ({
   const { category, articleSlug } = await params
 
   const article = await getArticleBySlug(articleSlug)
+
   if (!article) {
     notFound()
   }

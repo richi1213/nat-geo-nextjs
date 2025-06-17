@@ -1,5 +1,3 @@
-'use client'
-
 import { cn } from '@/lib/utils'
 import { Separator } from '@/components/ui'
 import type { HeadingLineProps } from './types'

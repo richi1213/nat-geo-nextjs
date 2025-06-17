@@ -18,9 +18,9 @@ export const CategoryHeader: React.FC<CategoryHeaderProps> = async ({
   return (
     <div className='relative h-[295px] w-full overflow-hidden'>
       {categoryData.has_video ? (
-        <CategoryVideo videoUrl={categoryData.media_url as string} />
+        <CategoryVideo videoUrl={categoryData.media_url!} />
       ) : (
-        <CategoryCover imageUrl={categoryData.media_url as string} />
+        <CategoryCover imageUrl={categoryData.media_url!} />
       )}
 
       <div className='absolute inset-0 z-10 bg-black/60' />

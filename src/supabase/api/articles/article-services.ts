@@ -117,7 +117,7 @@ export const fetchMayLikeArticles = async ({
   currentCategoryId: string
   currentAuthorId: string
 }): Promise<{ articles: ShowCardArticle[] }> => {
-  const supabase = await createServerSideClient()
+  const supabase = createClientSideClient()
 
   try {
     const { data, error } = await supabase

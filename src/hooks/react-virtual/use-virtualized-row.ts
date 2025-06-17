@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useLayoutEffect, useState } from 'react'
+import { useRef, useLayoutEffect, useState, useEffect } from 'react'
 import { useVirtualizer } from '@tanstack/react-virtual'
 import type { UseVirtualizedRowProps } from './types'
 import { estimateRowHeight } from '@/utils'
@@ -11,17 +11,26 @@ export const useVirtualizedRow = ({
   paddingEnd = 0,
 }: UseVirtualizedRowProps) => {
   const parentRef = useRef<HTMLDivElement>(null)
-  const [windowWidth, setWindowWidth] = useState(window.innerWidth)
+
+  const [windowWidth, setWindowWidth] = useState(0)
+  const [isClient, setIsClient] = useState(false)
+
+  useEffect(() => {
+    setIsClient(true)
+    setWindowWidth(window.innerWidth)
+  }, [])
 
   const rowVirtualizer = useVirtualizer({
     count: itemCount,
     getScrollElement: () => parentRef.current,
-    estimateSize: () => estimateRowHeight(windowWidth),
+    estimateSize: () => estimateRowHeight(windowWidth || 1024), // fallback width
     overscan,
     paddingEnd,
   })
 
   useLayoutEffect(() => {
+    if (!isClient) return
+
     const handleResize = () => {
       setWindowWidth(window.innerWidth)
       rowVirtualizer?.measure?.()
@@ -33,7 +42,7 @@ export const useVirtualizedRow = ({
     return () => {
       window.removeEventListener('resize', handleResize)
     }
-  }, [rowVirtualizer])
+  }, [rowVirtualizer, isClient])
 
   return { parentRef, rowVirtualizer }
 }
