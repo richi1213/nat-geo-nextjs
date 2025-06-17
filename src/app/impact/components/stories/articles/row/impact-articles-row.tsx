@@ -9,13 +9,17 @@ import { estimateRowHeight } from '@/utils'
 import { cn } from '@/lib/utils'
 import { RefreshCcw } from 'lucide-react'
 import { useTranslations } from 'next-intl'
+import { useArticlesByCategory } from '@/hooks/swr/use-articles-by-category'
 
 export const ImpactArticlesRow: React.FC = () => {
   const t = useTranslations('common')
+  const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isFetching } =
+    useArticlesByCategory('impact')
+  const articles = data ? data.pages.flatMap((page) => page.articles) : []
 
   return (
     <div className='mb-0 mt-6 space-x-4'>
-      {/* <VirtualizedList
+      <VirtualizedList
         items={articles}
         CardComponent={ArticleHorizontalCard}
         itemCount={hasNextPage ? articles.length + 1 : articles.length}
@@ -33,7 +37,7 @@ export const ImpactArticlesRow: React.FC = () => {
           <RefreshCcw />
           {t('load_more')}
         </LinkButton>
-      </div> */}
+      </div>
     </div>
   )
 }
