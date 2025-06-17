@@ -1,30 +1,30 @@
-import { getCategoryIdByName } from '@/supabase/api/categories/category-services'
-import { ArticleCategory } from '@/supabase/types'
-import type { SortDate } from '@/utils/search/sort-options'
+// import { getCategoryIdByName } from '@/supabase/api/categories/category-services'
+// import { ArticleCategory } from '@/supabase/types'
+// import type { SortDate } from '@/utils/search/sort-options'
 
 // const supabase = await createClient()
 
 //  Get the filter date based on the provided date filter.
-const getFilterDate = (dateFilter: SortDate): string | undefined => {
-  if (!dateFilter || dateFilter === 'all-dates') return undefined
+// const getFilterDate = (dateFilter: SortDate): string | undefined => {
+//   if (!dateFilter || dateFilter === 'all-dates') return undefined
 
-  const currentDate = new Date()
-  const filterDate = new Date()
+//   const currentDate = new Date()
+//   const filterDate = new Date()
 
-  switch (dateFilter) {
-    case 'last-week':
-      filterDate.setDate(currentDate.getDate() - 7)
-      break
-    case 'last-month':
-      filterDate.setMonth(currentDate.getMonth() - 1)
-      break
-    case 'last-year':
-      filterDate.setFullYear(currentDate.getFullYear() - 1)
-      break
-  }
+//   switch (dateFilter) {
+//     case 'last-week':
+//       filterDate.setDate(currentDate.getDate() - 7)
+//       break
+//     case 'last-month':
+//       filterDate.setMonth(currentDate.getMonth() - 1)
+//       break
+//     case 'last-year':
+//       filterDate.setFullYear(currentDate.getFullYear() - 1)
+//       break
+//   }
 
-  return filterDate.toISOString()
-}
+//   return filterDate.toISOString()
+// }
 
 // const getCategoryIds = async (
 //   categories: ArticleCategory[],

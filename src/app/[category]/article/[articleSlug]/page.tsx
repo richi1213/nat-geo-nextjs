@@ -19,7 +19,7 @@ import { getCategoryById } from '@/supabase/api/categories/category-services'
 import { notFound } from 'next/navigation'
 import { SingleArticlePageProps } from '@/app/[category]/article/[articleSlug]/types'
 
-export const revalidate = 3600 * 24
+export const revalidate = 86_400
 export const dynamicParams = false
 
 export async function generateStaticParams() {
