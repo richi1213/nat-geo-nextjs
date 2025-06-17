@@ -18,7 +18,7 @@ const Category: React.FC<{
   const data = await getCategoryByName(category)
 
   return (
-    <div>
+    <div className='bg-foreground'>
       <CategoryHeader categoryData={data} />
       <CategoryArticles category={category} />
     </div>
