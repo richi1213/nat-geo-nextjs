@@ -79,7 +79,6 @@ export function ArticleHorizontalCard({
         <Card className='group overflow-hidden rounded-none'>
           <CardContent className='bg-foreground p-0 text-primary-foreground'>
             <Link
-              // href={`${DEFAULT_LAYOUT_PATHS.ARTICLE}/${slug}`}
               href={`/${category.slug}/${DEFAULT_LAYOUT_PATHS.ARTICLE}/${slug}`}
               className={cn('group block', className)}
               style={style}
@@ -123,7 +122,7 @@ export function ArticleHorizontalCard({
       className={cn('group block', className)}
       style={style}
     >
-      <Card className='group overflow-hidden rounded-none'>
+      <Card className='group overflow-hidden rounded-none border-none p-0'>
         <CardContent className='bg-foreground p-0 text-primary-foreground'>
           {CustomCardContent}
         </CardContent>
