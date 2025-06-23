@@ -1,4 +1,4 @@
-import { createClientSideClient } from '@/utils/supabase/client'
+import { createBuildTimeClient } from '@/utils/supabase/build-time'
 
 const ARTICLE_BUCKET_NAME = 'article-assets'
 export const IMAGES_FOLDER_NAME = 'images' as const
@@ -8,7 +8,7 @@ export const uploadFileToSupabase = async (
   file: File,
   folder: typeof IMAGES_FOLDER_NAME | typeof VIDEOS_FOLDER_NAME,
 ): Promise<string> => {
-  const supabase = createClientSideClient()
+  const supabase = createBuildTimeClient()
 
   const fileName = `${Date.now()}-${file.name}`
   const filePath = `${folder}/${fileName}`
@@ -27,7 +27,7 @@ export const uploadFileToSupabase = async (
 }
 
 export const getPublicUrlFromSupabase = (filePath: string): string => {
-  const supabase = createClientSideClient()
+  const supabase = createBuildTimeClient()
 
   const { data: publicUrlData } = supabase.storage
     .from(ARTICLE_BUCKET_NAME)
@@ -43,7 +43,7 @@ export const getPublicUrlFromSupabase = (filePath: string): string => {
 export const fetchFilesFromSupabase = async (
   folder: string,
 ): Promise<string[]> => {
-  const supabase = createClientSideClient()
+  const supabase = createBuildTimeClient()
 
   const { data, error } = await supabase.storage
     .from(ARTICLE_BUCKET_NAME)
