@@ -21,6 +21,7 @@ import { SingleArticlePageProps } from '@/app/[category]/article/[articleSlug]/t
 
 export const revalidate = 86_400
 export const dynamicParams = false
+export const dynamic = 'force-static'
 
 export async function generateStaticParams() {
   try {

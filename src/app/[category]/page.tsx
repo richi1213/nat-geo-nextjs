@@ -10,6 +10,7 @@ export const generateStaticParams = async () => {
 }
 
 export const dynamicParams = false
+export const dynamic = 'force-static'
 
 const Category: React.FC<{
   params: Promise<{ category: ArticleCategories }>
