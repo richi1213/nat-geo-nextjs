@@ -1,7 +1,5 @@
 import { getTranslations } from 'next-intl/server'
 import { VideoPromo, NatGeoTvHeading, Shows, DiscoverMore } from '.'
-import { Suspense } from 'react'
-import { Loading } from '@/components/ui'
 
 export const Tv: React.FC = async () => {
   const t = await getTranslations('home')
@@ -13,15 +11,11 @@ export const Tv: React.FC = async () => {
         videoUrl='/videos/ocean-x-plorers.mp4'
       />
 
-      <Suspense fallback={<Loading />}>
-        <DiscoverMore />
-      </Suspense>
+      <DiscoverMore />
 
       <NatGeoTvHeading />
 
-      <Suspense fallback={<Loading />}>
-        <Shows />
-      </Suspense>
+      <Shows />
     </section>
   )
 }
