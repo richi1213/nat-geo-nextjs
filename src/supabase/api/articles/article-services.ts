@@ -7,13 +7,12 @@ import type {
 } from '@/supabase/types'
 import { createBuildTimeClient } from '@/utils/supabase/build-time'
 import { createClientSideClient } from '@/utils/supabase/client'
-import { createServerSideClient } from '@/utils/supabase/server'
 import { notFound } from 'next/navigation'
 
 export const fetchRecentArticlesByCategory = async (
   categoryNameEn: ArticleCategory,
 ): Promise<{ articles: ShowCardArticle[] }> => {
-  const supabase = await createServerSideClient()
+  const supabase = createBuildTimeClient()
 
   try {
     const categoryId = await getCategoryIdByName(categoryNameEn)
@@ -92,7 +91,7 @@ export const fetchArticlesByCategory = async (
 }
 
 export const getArticleBySlug = async (slug: string): Promise<Article> => {
-  const supabase = await createServerSideClient()
+  const supabase = createBuildTimeClient()
 
   const { data, error } = await supabase
     .from('articles')
@@ -155,7 +154,7 @@ export const fetchRandomArticles = async (
   limit: number = 9,
   categoryNameEn?: ArticleCategory,
 ): Promise<ShowCardArticle[]> => {
-  const supabase = await createServerSideClient()
+  const supabase = createBuildTimeClient()
 
   try {
     let query = supabase
@@ -198,7 +197,7 @@ export const fetchRandomArticles = async (
 export const postArticle = async (
   articleData: InsertArticle,
 ): Promise<void> => {
-  const supabase = await createServerSideClient()
+  const supabase = createBuildTimeClient()
 
   try {
     const { error } = await supabase.from('articles').insert([
