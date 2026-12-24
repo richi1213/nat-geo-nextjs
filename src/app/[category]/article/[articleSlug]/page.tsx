@@ -64,7 +64,7 @@ const SingleArticlePage: React.FC<SingleArticlePageProps> = async ({
   const articleCategory = await getCategoryById(category_id)
   const author = await fetchAuthorById(author_id)
 
-  const { first_name = '', last_name = '', email = '' } = author || {}
+  const { first_name = '', last_name = '' } = author || {}
   const categoryName = articleCategory
     ? getLocalizedString(
         articleCategory as Record<string, string | null>,
@@ -103,8 +103,8 @@ const SingleArticlePage: React.FC<SingleArticlePageProps> = async ({
           />
         )}
 
-        {email && (
-          <AuthorInfo email={email}>
+        {author && (
+          <AuthorInfo>
             <div className='space-y-1'>
               <div className='text-slate-900'>
                 {t('by')} {`${first_name} ${last_name}`}

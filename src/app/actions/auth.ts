@@ -26,22 +26,18 @@ export const checkIfUserExists = async (
   }
 
   try {
-    const { data, error } = await supabase
-      .from('profiles')
-      .select('id, email')
-      .eq('email', email)
-      .single()
+    // profiles.email is not publicly readable, so ask the database for a yes/no
+    const { data: exists, error } = await supabase.rpc('email_exists', {
+      email_to_check: email,
+    })
 
-    if (error) {
+    if (error || !exists) {
       return { data: { user: null, session: null }, error: null }
     }
 
     return {
       data: {
-        user: {
-          id: data.id,
-          email: data.email,
-        } as User,
+        user: { email } as User,
         session: null,
       },
       error: null,

@@ -1,29 +1,14 @@
 import { Tables } from '@/supabase/supabase.types'
 import { createServerSideClient } from '@/utils/supabase/server'
 
-export const checkIfUserExists = async (email: string): Promise<boolean> => {
-  const supabase = await createServerSideClient()
-  const { data, error } = await supabase
-    .from('profiles')
-    .select('email')
-    .eq('email', email)
-    .single()
-
-  if (error && error.code !== 'PGRST116') {
-    throw new Error('Error checking user existence')
-  }
-
-  return !!data
-}
-
 export const fetchAuthorById = async (
   id: string,
-): Promise<Tables<'profiles'>> => {
+): Promise<Omit<Tables<'profiles'>, 'email'>> => {
   const supabase = await createServerSideClient()
 
   const { data, error } = await supabase
     .from('profiles')
-    .select('*')
+    .select('id, username, first_name, last_name')
     .eq('id', id)
     .single()
 
