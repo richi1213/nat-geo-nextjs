@@ -125,7 +125,11 @@ export const signUp = async (formData: FormData): Promise<AuthResponse> => {
         user: null,
         session: null,
       },
-      error: error as AuthError,
+      // a plain object, because production builds hide messages of Error instances
+      error: {
+        name: 'AuthError',
+        message: (error as AuthError).message,
+      } as AuthError,
     }
   }
 }

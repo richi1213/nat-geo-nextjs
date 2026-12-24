@@ -4,9 +4,13 @@ import { Button, Input } from '@/components/ui'
 import { EyeIcon, EyeOffIcon } from 'lucide-react'
 import { useForm } from 'react-hook-form'
 import { useTranslations } from 'next-intl'
-import { useActionState, useState } from 'react'
+import { useActionState, useState, useTransition } from 'react'
 import { initialState } from '@/lib/utils'
-import Form from 'next/form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import {
+  getRegistrationSchema,
+  type RegistrationSchema,
+} from '@/lib/schemas/auth-schemas'
 import { AuthError, type AuthResponse } from '@supabase/supabase-js'
 import { useRouter } from 'next/navigation'
 import { DEFAULT_LAYOUT_PATHS } from '@/app/enums'
@@ -23,12 +27,10 @@ const SignUp = () => {
   const router = useRouter()
 
   const [showPassword, setShowPassword] = useState(false)
-  const [state, formAction, isPending] = useActionState<AuthResponse, FormData>(
-    async (prevState: AuthResponse, formData: FormData) => {
-      if (email) {
-        formData.set('email', email)
-      }
+  const [isPending, startTransition] = useTransition()
 
+  const [, formAction] = useActionState<AuthResponse, FormData>(
+    async (prevState: AuthResponse, formData: FormData) => {
       try {
         const result: AuthResponse = await signUp(formData)
 
@@ -36,6 +38,8 @@ const SignUp = () => {
           toast.success(t('successfully_signed_up'))
           router.push(DEFAULT_LAYOUT_PATHS.HOME)
           localStorage.removeItem('authEmail')
+        } else {
+          toast.error(result.error?.message)
         }
 
         return result
@@ -49,15 +53,31 @@ const SignUp = () => {
     initialState,
   )
 
-  const { register } = useForm({
-    values: state.data.user?.user_metadata,
+  const { register, handleSubmit, formState } = useForm<
+    Omit<RegistrationSchema, 'email'>
+  >({
     mode: 'onBlur',
     defaultValues: {
       firstName: '',
       lastName: '',
-      userName: '',
+      username: '',
       password: '',
     },
+    // email comes from the previous step and is validated on the server
+    resolver: zodResolver(getRegistrationSchema(tH).omit({ email: true })),
+  })
+
+  const onSubmit = handleSubmit((data) => {
+    const formData = new FormData()
+    formData.append('email', email ?? '')
+    formData.append('first_name', data.firstName)
+    formData.append('last_name', data.lastName)
+    formData.append('username', data.username)
+    formData.append('password', data.password)
+
+    startTransition(() => {
+      formAction(formData)
+    })
   })
 
   return (
@@ -79,13 +99,19 @@ const SignUp = () => {
         </p>
       </div>
 
-      <Form action={formAction} className='space-y-6'>
+      <form className='space-y-6' onSubmit={onSubmit}>
         <Input
           {...register('firstName')}
           placeholder={tH('placeholder_first_name')}
           className='h-12 bg-gray-100'
           name='firstName'
         />
+
+        {formState.errors.firstName && (
+          <p className='text-destructive text-sm'>
+            {formState.errors.firstName.message}
+          </p>
+        )}
 
         <Input
           {...register('lastName')}
@@ -94,12 +120,24 @@ const SignUp = () => {
           className='h-12 bg-gray-100'
         />
 
+        {formState.errors.lastName && (
+          <p className='text-destructive text-sm'>
+            {formState.errors.lastName.message}
+          </p>
+        )}
+
         <Input
-          {...register('userName')}
-          name='userName'
+          {...register('username')}
+          name='username'
           placeholder={tH('placeholder_username')}
           className='h-12 bg-gray-100'
         />
+
+        {formState.errors.username && (
+          <p className='text-destructive text-sm'>
+            {formState.errors.username.message}
+          </p>
+        )}
 
         <div className='relative'>
           <Input
@@ -122,14 +160,20 @@ const SignUp = () => {
           </button>
         </div>
 
+        {formState.errors.password && (
+          <p className='text-destructive text-sm'>
+            {formState.errors.password.message}
+          </p>
+        )}
+
         <Button
           type='submit'
           className='h-12 w-full bg-primary text-base font-semibold hover:bg-primary-foreground hover:text-foreground'
-          disabled={isPending}
+          disabled={formState.isSubmitting || isPending}
         >
           {tH('agree_and_continue')}
         </Button>
-      </Form>
+      </form>
     </>
   )
 }
