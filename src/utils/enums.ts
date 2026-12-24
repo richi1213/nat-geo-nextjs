@@ -1,5 +1,5 @@
 export enum LOCAL_STORAGE_KEYS {
-  SUPABASE_SESSION = 'sb-llygfgzmjrtnslczavce-auth-token',
+  SUPABASE_SESSION = 'sb-bklyefxhamwcexdupjip-auth-token',
 }
 
 export enum Languages {

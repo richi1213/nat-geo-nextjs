@@ -3,7 +3,7 @@ import createNextIntlPlugin from 'next-intl/plugin'
 
 const nextConfig: NextConfig = {
   images: {
-    domains: ['llygfgzmjrtnslczavce.supabase.co'],
+    domains: ['bklyefxhamwcexdupjip.supabase.co'],
   },
 }
 
