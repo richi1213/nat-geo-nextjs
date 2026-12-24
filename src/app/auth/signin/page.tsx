@@ -49,10 +49,13 @@ const SignIn = () => {
     initialState,
   )
 
-  const { register, handleSubmit, formState } = useForm<LoginSchema>({
+  const { register, handleSubmit, formState } = useForm<
+    Omit<LoginSchema, 'email'>
+  >({
     mode: 'onBlur',
-    defaultValues: { password: '', email: email ?? '' },
-    resolver: zodResolver(getLoginSchema(t)),
+    defaultValues: { password: '' },
+    // email comes from the previous step and is validated on the server
+    resolver: zodResolver(getLoginSchema(t).omit({ email: true })),
   })
 
   const onSubmit = handleSubmit((data) => {
